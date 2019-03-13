@@ -2,12 +2,13 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+
 public class MoveButton : MonoBehaviour
 {
-    public int sumDamage = 0, sumProtection = 0;
+    public  int sumDamage = 0, sumProtection = 0;
     // Start is called before the first frame update
     
-    public void MoveButtinClick()
+    public void MoveButtunClick()
     {
         //pass character
     }
