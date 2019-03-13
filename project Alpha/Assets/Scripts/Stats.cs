@@ -7,12 +7,12 @@ public class Stats : MonoBehaviour
 {
 
     public string name_pers;
-    public float hp;
-    public float curHP;
-    public float demage;
+    public float hp; // maximum Health
+    public float curHP; // current Health
+    public float damage;
     public float protect;
-    public float mp;
-    public float curMP;
+    public float mp;  // maximum mp
+    public float curMP;// current mp
     public Image HP;
     public Image MP;
 
@@ -24,20 +24,45 @@ public class Stats : MonoBehaviour
 
 
     }
-    public void UseProtect(float protect)
+    public void UseProtect(float protect) // change amount of health after use protect
     {
-        this.protect += protect;
+        if (curHP == hp) { }
+        else if (curHP + protect <= hp)
+        {
+            curHP += protect;
+
+        }
+        else if (curHP + protect > hp)
+        {
+            curHP = hp;
+        }
     }
-    public void CousDemage(float dem)
+    public void CousDamage(float dam) // change amount of health after causing damage
     {
-        demage = dem - protect;
-        curHP -= demage;
+        damage = dam - protect;
+        curHP -= damage;
         protect = 0;
         HP.fillAmount = curHP / hp;
     }
-    public void UseMP(float price)
+    public void RecoveryMP(float n_mp)  // increase mp 
+    {
+        if (curMP == mp) { }
+        else if (curMP + n_mp <= mp)
+        {
+            curMP += n_mp;
+
+        }
+        else if (curMP + n_mp > mp)
+        {
+            curMP = mp;
+        }
+    }
+    public void UseMP(float price)  // use mp to buy card
     {
         curMP -= price;
+    }
+    public void ChangeMP(float price)  //change MP in HPBar after move
+    {
         MP.fillAmount = curMP / mp;
     }
 }
