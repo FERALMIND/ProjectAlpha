@@ -147,6 +147,7 @@ MonoBehaviour:
   cost: 2
   freezing: 5
   nameC: ice lance
+  IsAttack: 1
 --- !u!1 &4896081880569885266
 GameObject:
   m_ObjectHideFlags: 0

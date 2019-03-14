@@ -147,6 +147,7 @@ MonoBehaviour:
   cost: 1
   freezing: 5
   nameC: frost bolt
+  IsAttack: 1
 --- !u!1 &2923483171121046021
 GameObject:
   m_ObjectHideFlags: 0
