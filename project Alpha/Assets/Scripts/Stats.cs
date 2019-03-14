@@ -11,6 +11,7 @@ public class Stats : MonoBehaviour
     public float curHP; // current Health
     public float damage;
     public float protect;
+    public float freezeStatus;
     public float mp;  // maximum mp
     public float curMP;// current mp
     public Image HP;
@@ -19,6 +20,7 @@ public class Stats : MonoBehaviour
 
     private void Start()
     {
+        freezeStatus = 0; 
         HP.fillAmount = curHP / hp;
         MP.fillAmount = curMP / mp;
 
@@ -36,6 +38,7 @@ public class Stats : MonoBehaviour
         {
             curHP = hp;
         }
+        HP.fillAmount = curHP / hp;
     }
     public void CousDamage(float dam) // change amount of health after causing damage
     {
@@ -56,14 +59,31 @@ public class Stats : MonoBehaviour
         {
             curMP = mp;
         }
+        MP.fillAmount = curMP / mp;
     }
     public void UseMP(float price)  // use mp to buy card
     {
         curMP -= price;
+        MP.fillAmount = curMP / mp;
     }
     public void ChangeMP(float price)  //change MP in HPBar after move
     {
         MP.fillAmount = curMP / mp;
+    }
+
+    public void PlusFreeze(int freeze)
+    {
+        freezeStatus += freeze;
+    }
+
+    public bool IsFreeze()
+    {
+        return freezeStatus >= 10;
+    }
+
+    public void SetStartFreeze()
+    {
+        freezeStatus = 0;
     }
 }
 

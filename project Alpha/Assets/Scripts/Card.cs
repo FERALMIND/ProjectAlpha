@@ -1,33 +1,60 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
-
+﻿using UnityEngine;
+using UnityEngine.UI;
 
 public class Card : MonoBehaviour
 {
-    // Start is called before the first frame update
-    public int damage, protection, cost;
-    public string type;
-    //public MoveButton button;
+
+    public int damage, heal, cost, freezing;
+    public string nameC = "";
+
+    private GameObject player;
+
+    private GameManager gameManager;
+
+    void Start()
+    {
+        player = GameObject.Find("kharatovPlayer");
+        gameManager = FindObjectOfType<GameManager>();
+        GetComponentInChildren<Text>().text = nameC + "\nDmg: " + damage + "\nHeal: " + heal + "\nCst: " + cost + "\nFrz: " + freezing;
+    }
 
     public void CardClick()
     {
+        if (gameManager.GetCurrentNumOfCards() < 6 && player.GetComponent<Stats>().curMP >= cost) //Only 6 cards for step
+        {
+            if (name == "frost bolt" || name == "ice lance" || name == "flurry")
+                player.GetComponent<AnimationsController>().MakeDamageAnim();
+            else player.GetComponent<AnimationsController>().MakeHealAnim();
 
+            GameObject b = GameObject.FindGameObjectWithTag("MoveButTag");
+            b.GetComponent<MoveButton>().sumDamage += damage;
+            b.GetComponent<MoveButton>().sumHeal += heal;
+            b.GetComponent<MoveButton>().sumCost += cost;
+            b.GetComponent<MoveButton>().sumFreeze += freezing;
+            gameManager.PlusCard();
 
-        GameObject b = GameObject.FindGameObjectWithTag("MoveButTag");
-        b.GetComponent<MoveButton>().sumDamage += damage;
-        b.GetComponent<MoveButton>().sumProtection += protection;
-      
+            //Set card to not active
+            GetComponent<Image>().enabled = false;
+            GetComponent<Button>().interactable = false;
+            GetComponentInChildren<Text>().enabled = false;
+
+            FindObjectOfType<GameManager>().AddVecEmptyCards(GetComponent<Transform>().localPosition);
+
+            
+
+            Destroy(gameObject);
+        } else
+        {
+            gameManager.SetNullCards();
+        }
 
     }
-    void Start()
-    {
 
-    }
 
-    // Update is called once per frame
-    void Update()
+    public void SetActive()
     {
-        
+        GetComponent<Image>().enabled = true;
+        GetComponent<Button>().interactable = true;
+        GetComponentInChildren<Text>().enabled = true;
     }
 }
