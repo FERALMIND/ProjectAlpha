@@ -1,16 +1,19 @@
-﻿//Script about Canvas with all cards in the hand
-
+﻿using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
+
 
 public class CardCanvas : MonoBehaviour
 {
+    public GameObject canvas;
 
     private DeckManager deck;
+
 
     void Start()
     {
         deck = GetComponent<DeckManager>();
-        NewHandCards(); //Start game with player's hand
+        NewHandCards();
     }
 
     public void NewHandCards()
@@ -23,4 +26,10 @@ public class CardCanvas : MonoBehaviour
             x += 180;
         }
     }
+
+    public void PutLastCards(GameObject card)
+    {
+        deck.PutCard(card);
+    }
+
 }

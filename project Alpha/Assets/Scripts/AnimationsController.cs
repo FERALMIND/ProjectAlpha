@@ -1,10 +1,10 @@
-﻿//Script about animations of chatacters
-
+﻿using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class AnimationsController : MonoBehaviour
 {
-    Animator characterAnimator; //current chatacter's animator
+    Animator characterAnimator;
 
     void Start()
     {
@@ -13,13 +13,13 @@ public class AnimationsController : MonoBehaviour
 
     public void MakeDamageAnim()
     {
-        GetComponent<Animator>().Play("Armature|Kharatov_Ex1"); //Punch
+        GetComponent<Animator>().Play("Armature|Kharatov_Ex1");
     }
 
 
     public void MakeHealAnim()
     {
-        GetComponent<Animator>().Play("Armature|Kharatov_Ex2"); //Heal
+        GetComponent<Animator>().Play("Armature|Kharatov_Ex2");
     }
 
 

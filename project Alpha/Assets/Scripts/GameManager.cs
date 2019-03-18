@@ -1,27 +1,52 @@
-﻿//Script about Game manager
-
-using UnityEngine;
+﻿using UnityEngine;
 
 public class GameManager : MonoBehaviour
 {
 
-    private Card[] handCards; //Cards on the hand
+    public Card[] handCards;
     public MoveButton moveBtn;
-    public DeckManager deck;
+    public CardCanvas cardCanvas;
+    public short currentNum = -1;
 
-    //Set Start settings
+    public Vector3[] vecEmptyCards = new Vector3[6];
+    public int currentPosVec = 0;
+
+
+    public void AddVecEmptyCards(Vector3 vec)
+    {
+        vecEmptyCards[currentPosVec] = vec;
+        currentPosVec++;
+    }
+
+    public short GetCurrentNumOfCards()
+    {
+        return currentNum;
+    }
+
+    public void PlusCard()
+    {
+        currentNum++;
+    }
+
     public void SetNullCards()
     {
         handCards = FindObjectsOfType<Card>();
         foreach (Card c in handCards)
             c.SetActive();
+        moveBtn.sumDamage = 0;
+        moveBtn.sumHeal = 0;
+        moveBtn.sumCost = 0;
+        moveBtn.sumFreeze = 0;
+        currentNum = -1;
 
         GameObject[] cardsLast = GameObject.FindGameObjectsWithTag("Card");
 
-        //All left cards mix to the deck
         foreach(GameObject g in cardsLast)
         {
-            deck.PutCard(g);
+            cardCanvas.PutLastCards(g);
         }
+
+        
+        currentPosVec = 0;
     }
 }
