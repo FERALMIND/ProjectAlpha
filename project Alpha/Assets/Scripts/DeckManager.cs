@@ -11,7 +11,7 @@ public class DeckManager : MonoBehaviour
     private int top = 36;
 
 
-    void Awake()
+    void Start()
     {
         deckCards = new GameObject[top];
         for (int i = 0; i < top; i++)
