@@ -147,6 +147,7 @@ MonoBehaviour:
   cost: 1
   freezing: 0
   nameC: flurry
+  IsAttack: 1
 --- !u!1 &2609200554743005918
 GameObject:
   m_ObjectHideFlags: 0
