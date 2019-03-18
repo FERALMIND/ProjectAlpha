@@ -11,7 +11,7 @@ public class DeckManager : MonoBehaviour
     private int top = 36; //Top of the deck
 
 
-    void Start()
+    void Awake()
     {
         //Randomizing cards before Start()
         deckCards = new GameObject[top];
