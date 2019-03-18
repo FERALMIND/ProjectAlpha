@@ -1,28 +1,31 @@
-﻿using UnityEngine;
+﻿using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
 using UnityEngine.UI;
 
 public class Stats : MonoBehaviour
 {
 
-    public string namePers; //Name of the Character
+    public string name_pers;
     public float hp; // maximum Health
     public float curHP; // current Health
     public float damage;
     public float protect;
     public float freezeStatus;
     public float mp;  // maximum mp
-    public float curMP; // current mp
-    public Image hpImg;
-    public Image mpImg;
+    public float curMP;// current mp
+    public Image HP;
+    public Image MP;
 
 
     private void Start()
     {
-        freezeStatus = 0;
-        hpImg.fillAmount = curHP / hp;
-        mpImg.fillAmount = curMP / mp;
-    }
+        freezeStatus = 0; 
+        HP.fillAmount = curHP / hp;
+        MP.fillAmount = curMP / mp;
 
+
+    }
     public void UseProtect(float protect) // change amount of health after use protect
     {
         if (curHP == hp) { }
@@ -35,17 +38,15 @@ public class Stats : MonoBehaviour
         {
             curHP = hp;
         }
-        hpImg.fillAmount = curHP / hp;
+        HP.fillAmount = curHP / hp;
     }
-
     public void CousDamage(float dam) // change amount of health after causing damage
     {
         damage = dam - protect;
         curHP -= damage;
         protect = 0;
-        hpImg.fillAmount = curHP / hp;
+        HP.fillAmount = curHP / hp;
     }
-
     public void RecoveryMP(float n_mp)  // increase mp 
     {
         if (curMP == mp) { }
@@ -58,18 +59,16 @@ public class Stats : MonoBehaviour
         {
             curMP = mp;
         }
-        mpImg.fillAmount = curMP / mp;
+        MP.fillAmount = curMP / mp;
     }
-
     public void UseMP(float price)  // use mp to buy card
     {
         curMP -= price;
-        mpImg.fillAmount = curMP / mp;
+        MP.fillAmount = curMP / mp;
     }
-
     public void ChangeMP(float price)  //change MP in HPBar after move
     {
-        mpImg.fillAmount = curMP / mp;
+        MP.fillAmount = curMP / mp;
     }
 
     public void PlusFreeze(int freeze)
@@ -82,17 +81,9 @@ public class Stats : MonoBehaviour
         return freezeStatus >= 10;
     }
 
-    //After pass step freeze to 0
     public void SetStartFreeze()
     {
         freezeStatus = 0;
-    }
-
-    //After step plus mana
-    public void PlusRandMana()
-    {
-        curMP += Random.Range(1, mp - curMP);
-        mpImg.fillAmount = curMP / mp;
     }
 }
 
