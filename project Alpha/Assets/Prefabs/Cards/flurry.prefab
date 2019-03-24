@@ -146,6 +146,7 @@ MonoBehaviour:
   heal: 0
   cost: 1
   freezing: 0
+  cooldown: 4
   nameC: flurry
   IsAttack: 1
 --- !u!1 &2609200554743005918

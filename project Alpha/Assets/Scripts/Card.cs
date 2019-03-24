@@ -5,7 +5,7 @@ using UnityEngine.UI;
 
 public class Card : MonoBehaviour
 {
-    public int damage, heal, cost, freezing; //Stats of card
+    public int damage, heal, cost, freezing, cooldown; //Stats of card
     public string nameC = ""; //Name of card
     public bool IsAttack;
 
