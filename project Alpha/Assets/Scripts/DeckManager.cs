@@ -3,7 +3,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public struct CooldownCard //card and сooldown points
+public class CooldownCard //card and сooldown points
 {
     public int coolpoint;
     public GameObject coolcard;
@@ -20,12 +20,12 @@ public struct CooldownCard //card and сooldown points
 }
 public class DeckManager : MonoBehaviour
 {
-     
+    
     public GameObject[] cards; //Array of all cards
     public GameObject[] deckCards; //Deck of standart cards 
     public Dictionary<int, int> playerStartPack = new Dictionary<int, int>();// number of cards and name card
     public List<CooldownCard> cooldCards = new List<CooldownCard>();//list of cards in the сooldown
-    private int top = 36; //Top of the deck
+    public int top = 36; //Top of the deck, pick up cards from here
 
     public void FillingPlayerStartPack()//did not consider the attitude
     {
@@ -55,13 +55,12 @@ public class DeckManager : MonoBehaviour
     //Get card from top of the deck
     public GameObject GetCard() 
     {
-        int r;
-        r = Random.Range(0, top-1);
-        GameObject temp = deckCards[r];
-        for (int i=r;i<top-1;i++ )
+        GameObject temp = deckCards[top-1];
+        /*for (int i=r;i<top-1;i++ )
         {
             deckCards[i] = deckCards[i + 1];
-        }
+        }*/
+        deckCards[top - 1] = null;
         top--;
         return temp;
     }
@@ -85,37 +84,54 @@ public class DeckManager : MonoBehaviour
             }
         }
         top++;
-
-        Destroy(oldCard); //Destroy card on scene for optimization
     }
 
     public void cooldownPass()// decrease cooldown
     {
+        
         for (var i = 0; i < cooldCards.Count; i++)
         {
             cooldCards[i].coolminus();
+            
             if (cooldCards[i].coolpoint==0)
             {
+                PutCard(cooldCards[i].coolcard); //Card to the bottom of the deck
+                Debug.Log(cooldCards[i].coolcard.name + " (card) return from the cd");
                 //return to the deck
             }
 
         }
     }
 
-    public void cooldownManager(GameObject c)//processing of the card
+    public void SendCard(GameObject c)//processing of the card
     {
-        if (c.GetComponent<Card>().cooldown>0)
+        if (c.GetComponent<Card>().cooldown>0) //If card has cd
         {
-            CooldownCard car = new CooldownCard(c.GetComponent<Card>().cooldown, c);
+            GameObject temp = null;
+            foreach (GameObject ca in cards)
+            {
+                if (ca.GetComponent<Card>().nameC.Equals(c.GetComponent<Card>().nameC))
+                {
+                    temp = ca; //Equal prefab
+                }
+            }
+            CooldownCard car = new CooldownCard(temp.GetComponent<Card>().cooldown, temp);
             cooldCards.Add(car);
+            Destroy(c);
+            Debug.Log(temp.name + " (card) go to the cd");
         }
-        else if (c.GetComponent<Card>().cooldown == 0)
+        else if (c.GetComponent<Card>().cooldown == 0) 
         {
-            //return to the deck
+            PutCard(c); //Put card to the bottom
+            Destroy(c); //Destroy card on scene for optimization
+            Debug.Log(c.name + " (card) go to the bottom");
+            //Without cd return to the deck
         }
         else if (c.GetComponent<Card>().cooldown < 0)
         {
-             //delete
+            Debug.Log(c.name +  " (card) left from the game");
+            Destroy(c);
+            //left the game
         }
 
     }

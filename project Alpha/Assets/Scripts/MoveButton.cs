@@ -11,6 +11,7 @@ public class MoveButton : MonoBehaviour
     public Stats enemy; //Enemy on the field
     public Stats player; //Enemy on the field
     public GameObject[] cards;
+    public DeckManager deck;
     
     public void MoveButtunClick()
     {
@@ -47,6 +48,8 @@ public class MoveButton : MonoBehaviour
             GetComponent<Stats>().SetStartFreeze();
             enemyAI.MakeStep();
         }
+
+        deck.cooldownPass(); //cooldown--
     }
 
     public void SetActive() {

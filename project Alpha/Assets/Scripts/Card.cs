@@ -12,12 +12,14 @@ public class Card : MonoBehaviour
     private GameObject player;
     private MoveButton moveBtn;
     private GameManager gameManager;
+    private CardCanvas cardCanvas;
 
     void Start()
     {
         player = GameObject.Find("kharatovPlayer");
         moveBtn = FindObjectOfType<MoveButton>();
         gameManager = FindObjectOfType<GameManager>();
+        cardCanvas = FindObjectOfType<CardCanvas>();
         // Set stats text on card
         GetComponentInChildren<Text>().text = nameC + "\nDmg: " + damage + "\nHeal: " + heal + 
             "\nCst: " + cost + "\nFrz: " + freezing;
@@ -44,7 +46,9 @@ public class Card : MonoBehaviour
             GetComponent<Button>().interactable = false;
             GetComponentInChildren<Text>().enabled = false;
 
-            Destroy(gameObject); //Destroy card for optimization
+
+            gameManager.PlusCardInList(gameObject); //Processing card
+            cardCanvas.AdPlaceToInst(gameObject.transform.localPosition); //Add vector to instantiate new
         }
 
     }

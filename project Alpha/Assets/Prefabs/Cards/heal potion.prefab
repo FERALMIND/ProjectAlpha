@@ -146,7 +146,7 @@ MonoBehaviour:
   heal: 20
   cost: 4
   freezing: 0
-  cooldown: -1
+  cooldown: 3
   nameC: heal potion
   IsAttack: 0
 --- !u!1 &7797483504870308088
