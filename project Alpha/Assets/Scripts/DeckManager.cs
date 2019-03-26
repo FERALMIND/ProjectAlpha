@@ -49,7 +49,15 @@ public class DeckManager : MonoBehaviour
                 t++;
             }
         }
-     
+        for (int i = deckCards.Length - 1; i >= 1; i--)//random o cards
+        {
+            int j = Random.Range(0, i + 1);
+
+            GameObject tmp = deckCards[j];
+            deckCards[j] = deckCards[i];
+            deckCards[i] = tmp;
+        }
+
     }
 
     //Get card from top of the deck
