@@ -14,6 +14,7 @@ public class Stats : MonoBehaviour
     public float curMP; // current mp
     public Image hpImg;
     public Image mpImg;
+    public bool invulnerability = false;
 
 
     private void Start()
@@ -40,10 +41,17 @@ public class Stats : MonoBehaviour
 
     public void CousDamage(float dam) // change amount of health after causing damage
     {
-        damage = dam - protect;
-        curHP -= damage;
-        protect = 0;
-        hpImg.fillAmount = curHP / hp;
+        if (invulnerability)
+        {
+            invulnerability = false;
+        }
+        else
+        {
+            damage = dam - protect;
+            curHP -= damage;
+            protect = 0;
+            hpImg.fillAmount = curHP / hp;
+        }
     }
 
     public void RecoveryMP(float n_mp)  // increase mp 
