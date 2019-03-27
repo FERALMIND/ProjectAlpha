@@ -577,7 +577,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2c15664466e397a4abe92b9d37c695bf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  name_pers: 
+  namePers: 
   hp: 100
   curHP: 100
   damage: 0
@@ -736,6 +736,7 @@ MonoBehaviour:
   - {fileID: 299578627906536908, guid: 1455213c6077bbe459d2e44e233accda, type: 3}
   - {fileID: 299578627906536908, guid: 5e946627480eb6a40b0e5e830bf750cb, type: 3}
   deckCards: []
+  top: 36
 --- !u!1001 &1145347390
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -922,7 +923,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2c15664466e397a4abe92b9d37c695bf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  name_pers: 
+  namePers: 
   hp: 100
   curHP: 100
   damage: 0
@@ -1160,6 +1161,7 @@ MonoBehaviour:
   enemy: {fileID: 1811235911}
   player: {fileID: 1050681702}
   cards: []
+  deck: {fileID: 1076929358}
 --- !u!114 &1939177919
 MonoBehaviour:
   m_ObjectHideFlags: 0

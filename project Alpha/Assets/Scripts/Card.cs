@@ -5,19 +5,21 @@ using UnityEngine.UI;
 
 public class Card : MonoBehaviour
 {
-    public int damage, heal, cost, freezing; //Stats of card
+    public int damage, heal, cost, freezing, cooldown; //Stats of card
     public string nameC = ""; //Name of card
     public bool IsAttack;
-
+   
     private GameObject player;
     private MoveButton moveBtn;
     private GameManager gameManager;
+    private CardCanvas cardCanvas;
 
     void Start()
     {
         player = GameObject.Find("kharatovPlayer");
         moveBtn = FindObjectOfType<MoveButton>();
         gameManager = FindObjectOfType<GameManager>();
+        cardCanvas = FindObjectOfType<CardCanvas>();
         // Set stats text on card
         GetComponentInChildren<Text>().text = nameC + "\nDmg: " + damage + "\nHeal: " + heal + 
             "\nCst: " + cost + "\nFrz: " + freezing;
@@ -38,13 +40,17 @@ public class Card : MonoBehaviour
             moveBtn.sumHeal += heal;
             moveBtn.sumCost += cost;
             moveBtn.sumFreeze += freezing;
+            if (nameC.Equals("invisibility"))
+                moveBtn.player.invulnerability = true;
 
-            //Set card to not active
+           //Set card to not active
+
             GetComponent<Image>().enabled = false;
             GetComponent<Button>().interactable = false;
             GetComponentInChildren<Text>().enabled = false;
 
-            Destroy(gameObject); //Destroy card for optimization
+            gameManager.PlusCardInList(gameObject); //Processing card
+            cardCanvas.AdPlaceToInst(gameObject.transform.localPosition); //Add vector to instantiate new
         }
 
     }

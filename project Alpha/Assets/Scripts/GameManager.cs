@@ -15,13 +15,10 @@ public class GameManager : MonoBehaviour
         handCards = FindObjectsOfType<Card>();
         foreach (Card c in handCards)
             c.SetActive();
+    }
 
-        GameObject[] cardsLast = GameObject.FindGameObjectsWithTag("Card");
-
-        //All left cards mix to the deck
-        foreach(GameObject g in cardsLast)
-        {
-            deck.PutCard(g);
-        }
+    public void PlusCardInList(GameObject card)
+    {
+        deck.SendCard(card); //Send card to one of decks
     }
 }
