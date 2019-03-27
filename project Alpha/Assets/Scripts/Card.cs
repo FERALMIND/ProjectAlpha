@@ -42,6 +42,8 @@ public class Card : MonoBehaviour
             moveBtn.sumFreeze += freezing;
             if (nameC.Equals("invisibility"))
                 moveBtn.player.invulnerability = true;
+            if (nameC.Equals("ice lance") && moveBtn.player.IsFreeze())
+                moveBtn.sumDamage += 2;
 
            //Set card to not active
 
