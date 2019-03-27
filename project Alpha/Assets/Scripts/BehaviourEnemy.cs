@@ -1,27 +1,86 @@
 ﻿using UnityEngine;
+using System.Collections;
 
 public class BehaviourEnemy : MonoBehaviour
 {
-    public int firstcard;
-    public int secondcard;
-    public int thirdcard;
-
-
-    public void MoveEnemy(float mp,float price1, float price2, float price3, float price4, float price5, float price6) {
-   
-       
-        float[] prices = { price1, price2, price3, price4, price5, price6 };
-        float cost;
-        do
+    public Stats player;
+    public GameObject moveBtn;
+    public CardCanvas cardCanvas;
+    public GameObject card;
+    public BotEnemyAI bot;
+    public bool IsBot; //real or bot enemy
+    //get the select card from bot or real enemy
+   public void GetCard()
+   {
+        if (IsBot)
         {
-            firstcard = Random.Range(0,6);
-            secondcard = Random.Range(0,6);
-            thirdcard = Random.Range(0,6);
-            cost = prices[firstcard] - prices[secondcard] - prices[thirdcard];
-        } while (secondcard == firstcard || secondcard == thirdcard || thirdcard == firstcard || mp - cost <= 0);
-
+            card = bot.ChooseCard();
+        }
 
     }
+
+    private bool FindByName(string name)
+    {
+        return GameObject.Find(name)==null;
+    }
+
+
+
+    public void MakeStep() //Enemy make his step
+    {
+        if (!GetComponent<Stats>().IsFreeze()) //Pass step or no
+            StartCoroutine(Step()); //Step
+        else
+        {
+            StartCoroutine(PassStep()); //Pass
+            GetComponent<Stats>().SetStartFreeze(); //After pass freezing equels 0
+        }
+    }
+
+    private IEnumerator Step()
+    {
+        moveBtn.SetActive(false); //Move button off
+
+        //Fake animations
+        int random = Random.Range(0, 2);
+        if (random == 0) GetComponent<AnimationsController>().MakeDamageAnim();
+        if (random == 1) GetComponent<AnimationsController>().MakeHealAnim();
+        yield return new WaitForSeconds(5f);
+        random = Random.Range(0, 2);
+        if (random == 0) GetComponent<AnimationsController>().MakeDamageAnim();
+        if (random == 1) GetComponent<AnimationsController>().MakeHealAnim();
+
+
+
+        GetCard();
+
+        player.CousDamage(card.GetComponent<Card>().damage);
+        player.PlusFreeze(card.GetComponent<Card>().freezing);
+        GetComponent<Stats>().UseProtect(card.GetComponent<Card>().heal);
+        GetComponent<Stats>().UseMP(card.GetComponent<Card>().cost);
+        yield return new WaitForSeconds(2f);
+
+        //Set player settings
+        SetPlayerSettings();
+    }
+
+    private IEnumerator PassStep()
+    {
+        moveBtn.SetActive(false); //Move button off
+        yield return new WaitForSeconds(5f); //Pause
+
+        //Set player settings after step
+        SetPlayerSettings();
+    }
+
+    private void SetPlayerSettings()
+    {
+        moveBtn.GetComponent<MoveButton>().SetActive();
+        cardCanvas.NewHandCards();
+        moveBtn.SetActive(true);
+        player.PlusRandMana();
+    }
+
     // Start is called before the first frame update
     void Start()
     {

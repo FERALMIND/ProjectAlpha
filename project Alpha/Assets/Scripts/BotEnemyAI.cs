@@ -9,59 +9,63 @@ public class BotEnemyAI : MonoBehaviour
     public Stats player; //Player Stats
     public GameObject moveBtn; //Move Button
     public CardCanvas cardCanvas; //Canvas with all cards in the hand
+    public GameObject[] cards = new GameObject[6]; // array cards in hand
+    public int numCard=-1; //Card number in hand
 
-    public void MakeStep() //Bot make his step
+    
+    //Choose type of card
+    public GameObject ChooseCard()
     {
-        if (!GetComponent<Stats>().IsFreeze()) //Pass step or no
-            StartCoroutine(Step()); //Step
-        else
+        if (player.curMP < 5 && player.curMP > 0 && SearchCard("Mana potion")!=-1 )
         {
-            StartCoroutine(PassStep()); //Pass
-            GetComponent<Stats>().SetStartFreeze(); //After pass freezing equels 0
+            numCard = SearchCard("Mana potion");
         }
+        else if (player.curHP < player.hp - 20)
+        {
+            numCard = ChooseProtect();
+        }
+        else numCard = ChooseAttack();
+
+        return cards[numCard];
+
     }
 
-    private IEnumerator Step()
+
+    private int SearchCard(string name)
     {
-        moveBtn.SetActive(false); //Move button off
+        
+        for(int i = 0; i < 6; i++)
+        {
 
-        //Fake animations
-        int random = Random.Range(0, 2);
-        if (random == 0) GetComponent<AnimationsController>().MakeDamageAnim();
-        if (random == 1) GetComponent<AnimationsController>().MakeHealAnim();
-        yield return new WaitForSeconds(5f);
-        random = Random.Range(0, 2);
-        if (random == 0) GetComponent<AnimationsController>().MakeDamageAnim();
-        if (random == 1) GetComponent<AnimationsController>().MakeHealAnim();
-
-
-        //Fake cards
-        int damage = Random.Range(0, 10);
-        int protect = Random.Range(0, 5);
-        player.CousDamage(damage);
-        GetComponent<Stats>().UseProtect(protect);
-        GetComponent<Stats>().UseMP(Random.Range(1, 10));
-        yield return new WaitForSeconds(2f);
-
-        //Set player settings
-        SetPlayerSettings();
+            if (cards[i].GetComponent<Card>().nameC == name)
+            {
+                return i;
+            }
+        }
+        return -1;
     }
-
-    private IEnumerator PassStep()
-    {
-        moveBtn.SetActive(false); //Move button off
-        yield return new WaitForSeconds(5f); //Pause
-
-        //Set player settings after step
-        SetPlayerSettings();
+    //Choose card attack
+    private int ChooseAttack() {
+        for (int i = 0; i < 6; i++)
+        {
+            if (cards[i].GetComponent<Card>().IsAttack && player.curMP > cards[i].GetComponent<Card>().cost)
+            {
+                return i;
+            }
+        }
+        return -1;
     }
-
-    private void SetPlayerSettings()
+    //Choose card protect
+    private int ChooseProtect()
     {
-        moveBtn.GetComponent<MoveButton>().SetActive();
-        cardCanvas.NewHandCards();
-        moveBtn.SetActive(true);
-        player.PlusRandMana();
+        for (int i = 0; i < 6; i++)
+        {
+            if (!cards[i].GetComponent<Card>().IsAttack && player.curMP > cards[i].GetComponent<Card>().cost)
+            {
+                return i;
+            }
+        }
+        return -1;
     }
 
 }
