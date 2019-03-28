@@ -13,16 +13,18 @@ public class Card : MonoBehaviour
     private MoveButton moveBtn;
     private GameManager gameManager;
     private CardCanvas cardCanvas;
+    private BulletBehavior bullet;
+
 
     void Start()
     {
-        player = GameObject.Find("kharatovPlayer");
+        player = GameObject.Find("femUPlayer");
+        bullet = FindObjectOfType<BulletBehavior>();
         moveBtn = FindObjectOfType<MoveButton>();
         gameManager = FindObjectOfType<GameManager>();
         cardCanvas = FindObjectOfType<CardCanvas>();
         // Set stats text on card
-        GetComponentInChildren<Text>().text = nameC + "\nDmg: " + damage + "\nHeal: " + heal + 
-            "\nCst: " + cost + "\nFrz: " + freezing;
+        GetComponentInChildren<Text>().text = nameC;
     }
 
     public void CardClick()
@@ -88,6 +90,8 @@ public class Card : MonoBehaviour
             moveBtn.player.invulnerability = true;
         if (nameC.Equals("ice lance") && moveBtn.player.IsFreeze())
             moveBtn.sumDamage += 2;
+        if (nameC.Equals("flurry"))
+            bullet.ThrowSphere();
     }
 }
 

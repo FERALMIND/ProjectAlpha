@@ -7,6 +7,7 @@ TagManager:
   - CanvasCard
   - MoveButTag
   - Card
+  - sphere
   layers:
   - Default
   - TransparentFX

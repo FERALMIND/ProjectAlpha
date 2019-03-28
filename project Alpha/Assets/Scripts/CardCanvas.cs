@@ -21,7 +21,7 @@ public class CardCanvas : MonoBehaviour
 
     public void NewHandCards()
     {
-        int x = -700, y = -350;
+        int x = -200, y = -350;
         for (int i = 0; i < 6; i++)
         {
             if (IsStart)

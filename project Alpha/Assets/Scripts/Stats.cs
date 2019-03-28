@@ -12,16 +12,24 @@ public class Stats : MonoBehaviour
     public float freezeStatus;
     public float mp;  // maximum mp
     public float curMP; // current mp
-    public Image hpImg;
-    public Image mpImg;
+    public Image[] hpImg;
+    public Image[] mpImg;
+    public Text[] hpTxt;
+    public Text[] manaText;
     public bool invulnerability = false;
 
 
     private void Start()
     {
         freezeStatus = 0;
-        hpImg.fillAmount = curHP / hp;
-        mpImg.fillAmount = curMP / mp;
+        foreach(Image img in hpImg)
+            img.fillAmount = curHP / hp;
+        foreach (Image img in mpImg)
+            img.fillAmount = curMP / mp;
+        foreach (Text txt in manaText)
+            txt.text = curMP.ToString();
+        foreach (Text txt in hpTxt)
+            txt.text = curHP.ToString();
     }
 
     public void UseProtect(float protect) // change amount of health after use protect
@@ -36,7 +44,10 @@ public class Stats : MonoBehaviour
         {
             curHP = hp;
         }
-        hpImg.fillAmount = curHP / hp;
+        foreach (Image img in hpImg)
+            img.fillAmount = curHP / hp;
+        foreach (Text txt in hpTxt)
+            txt.text = curHP.ToString();
     }
 
     public void CousDamage(float dam) // change amount of health after causing damage
@@ -50,7 +61,12 @@ public class Stats : MonoBehaviour
             damage = dam - protect;
             curHP -= damage;
             protect = 0;
-            hpImg.fillAmount = curHP / hp;
+            foreach (Image img in hpImg)
+                img.fillAmount = curHP / hp;
+            foreach (Text txt in hpTxt)
+                txt.text = curHP.ToString();
+            foreach (Text txt in manaText)
+                txt.text = curMP.ToString();
         }
     }
 
@@ -66,18 +82,27 @@ public class Stats : MonoBehaviour
         {
             curMP = mp;
         }
-        mpImg.fillAmount = curMP / mp;
+        foreach (Image img in mpImg)
+            img.fillAmount = curMP / mp;
+        foreach (Text txt in manaText)
+            txt.text = curMP.ToString();
     }
 
     public void UseMP(float price)  // use mp to buy card
     {
         curMP -= price;
-        mpImg.fillAmount = curMP / mp;
+        foreach (Image img in mpImg)
+            img.fillAmount = curMP / mp;
+        foreach (Text txt in manaText)
+            txt.text = curMP.ToString();
     }
 
     public void ChangeMP(float price)  //change MP in HPBar after move
     {
-        mpImg.fillAmount = curMP / mp;
+        foreach (Image img in mpImg)
+            img.fillAmount = curMP / mp;
+        foreach (Text txt in manaText)
+            txt.text = curMP.ToString();
     }
 
     public void PlusFreeze(int freeze)
@@ -99,14 +124,17 @@ public class Stats : MonoBehaviour
     //After step plus mana
     public void PluStepMana()
     {
-        if (curMP <= mp + 5)
+        if (curMP <= mp - 5)
         {
             curMP += 5;
         } else
         {
             curMP = 10;
         }
-        mpImg.fillAmount = curMP / mp;
+        foreach (Image img in mpImg)
+            img.fillAmount = curMP / mp;
+        foreach (Text txt in manaText)
+            txt.text = curMP.ToString();
     }
 }
 

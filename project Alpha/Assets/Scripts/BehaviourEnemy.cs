@@ -104,4 +104,12 @@ public class BehaviourEnemy : MonoBehaviour
             MakeStep();
         }
     }
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        if(collision.gameObject.tag == "sphere")
+        {
+            Destroy(collision.gameObject);
+        }
+    }
 }
