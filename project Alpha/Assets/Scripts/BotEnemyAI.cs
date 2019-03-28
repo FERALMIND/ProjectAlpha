@@ -1,6 +1,5 @@
 ﻿//Script about enemy AI
 
-using System.Collections;
 using UnityEngine;
 
 public class BotEnemyAI : MonoBehaviour
@@ -10,9 +9,18 @@ public class BotEnemyAI : MonoBehaviour
     public GameObject moveBtn; //Move Button
     public CardCanvas cardCanvas; //Canvas with all cards in the hand
     public GameObject[] cards = new GameObject[6]; // array cards in hand
+    public DeckManager deck;
     public int numCard=-1; //Card number in hand
 
-    
+    private void Start()
+    {
+        //Filling cards
+        for(int i = 0; i< 6; i++)
+        {
+            cards[i] = deck.GetCard();
+        }
+    }
+
     //Choose type of card
     public GameObject ChooseCard()
     {
@@ -25,7 +33,6 @@ public class BotEnemyAI : MonoBehaviour
             numCard = ChooseProtect();
         }
         else numCard = ChooseAttack();
-
         return cards[numCard];
 
     }

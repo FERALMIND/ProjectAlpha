@@ -35,21 +35,11 @@ public class Card : MonoBehaviour
                 player.GetComponent<AnimationsController>().MakeDamageAnim();
             else player.GetComponent<AnimationsController>().MakeHealAnim();
 
-            //Set plus to sumStats
-            moveBtn.sumDamage += damage;
-            moveBtn.sumHeal += heal;
-            moveBtn.sumCost += cost;
-            moveBtn.sumFreeze += freezing;
-            if (nameC.Equals("invisibility"))
-                moveBtn.player.invulnerability = true;
-            if (nameC.Equals("ice lance") && moveBtn.player.IsFreeze())
-                moveBtn.sumDamage += 2;
+            PlusToFinalStats();
+            CheckEffects();
 
-           //Set card to not active
-
-            GetComponent<Image>().enabled = false;
-            GetComponent<Button>().interactable = false;
-            GetComponentInChildren<Text>().enabled = false;
+            //Set card to not active
+            SetCardsActive(false);
 
             gameManager.PlusCardInList(gameObject); //Processing card
             cardCanvas.AdPlaceToInst(gameObject.transform.localPosition); //Add vector to instantiate new
@@ -57,15 +47,47 @@ public class Card : MonoBehaviour
 
     }
 
-    public void SetActive()
+    public void SetCardsActive(bool active)
     {
-        GetComponent<Image>().enabled = true;
-        GetComponent<Button>().interactable = true;
-        GetComponentInChildren<Text>().enabled = true;
+        if (active)
+        {
+            GetComponent<Image>().enabled = true;
+            GetComponent<Button>().interactable = true;
+            GetComponentInChildren<Text>().enabled = true;
+        } else
+        {
+            GetComponent<Image>().enabled = false;
+            GetComponent<Button>().interactable = false;
+            GetComponentInChildren<Text>().enabled = false;
+        }
+    }
+
+    private void SetDisable()
+    {
+
     }
 
     private bool IsEnoughMana()
     {
         return (moveBtn.sumCost + cost <= player.GetComponent<Stats>().curMP);
     }
+
+    private void PlusToFinalStats()
+    {
+        //Set plus to sumStats
+        moveBtn.sumDamage += damage;
+        moveBtn.sumHeal += heal;
+        moveBtn.sumCost += cost;
+        moveBtn.sumFreeze += freezing;
+    }
+
+    private void CheckEffects()
+    {
+        //Some effects
+        if (nameC.Equals("invisibility"))
+            moveBtn.player.invulnerability = true;
+        if (nameC.Equals("ice lance") && moveBtn.player.IsFreeze())
+            moveBtn.sumDamage += 2;
+    }
 }
+

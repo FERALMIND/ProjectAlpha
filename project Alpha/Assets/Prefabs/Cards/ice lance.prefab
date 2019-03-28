@@ -146,7 +146,7 @@ MonoBehaviour:
   heal: 0
   cost: 2
   freezing: 5
-  cooldown: -1
+  cooldown: 0
   nameC: ice lance
   IsAttack: 1
 --- !u!1 &4896081880569885266

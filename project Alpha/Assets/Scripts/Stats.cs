@@ -97,9 +97,15 @@ public class Stats : MonoBehaviour
     }
 
     //After step plus mana
-    public void PlusRandMana()
+    public void PluStepMana()
     {
-        curMP += Random.Range(1, mp - curMP);
+        if (curMP <= mp + 5)
+        {
+            curMP += 5;
+        } else
+        {
+            curMP = 10;
+        }
         mpImg.fillAmount = curMP / mp;
     }
 }

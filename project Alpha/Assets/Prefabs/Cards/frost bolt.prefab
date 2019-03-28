@@ -146,7 +146,7 @@ MonoBehaviour:
   heal: 0
   cost: 1
   freezing: 5
-  cooldown: 2
+  cooldown: 0
   nameC: frost bolt
   IsAttack: 1
 --- !u!1 &2923483171121046021

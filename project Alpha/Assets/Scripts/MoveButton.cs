@@ -7,7 +7,7 @@ public class MoveButton : MonoBehaviour
     public int sumDamage = 0, sumHeal = 0, sumCost = 0, sumFreeze = 0; //Sum of stats
 
     public GameManager gameManager;
-    public BotEnemyAI enemyAI;
+    public BehaviourEnemy enemyAI;
     public Stats enemy; //Enemy on the field
     public Stats player; //Enemy on the field
     public GameObject[] cards;
@@ -30,8 +30,8 @@ public class MoveButton : MonoBehaviour
             enemy.CousDamage(sumDamage);
             enemy.PlusFreeze(sumFreeze);
             player.UseProtect(sumHeal);
-            
             player.UseMP(sumCost);
+
             //Reset values
             sumDamage = 0;
             sumHeal = 0;
@@ -40,12 +40,12 @@ public class MoveButton : MonoBehaviour
             gameManager.SetNullCards(); //Set null cards for player
 
             //Start enemy Behavior
-            enemy.PlusRandMana();
+            enemy.PluStepMana();
             enemyAI.MakeStep();
         }
         else
         {
-            GetComponent<Stats>().SetStartFreeze();
+            player.GetComponent<Stats>().SetStartFreeze();
             enemyAI.MakeStep();
         }
 

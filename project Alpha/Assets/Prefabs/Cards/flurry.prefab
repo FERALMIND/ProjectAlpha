@@ -142,11 +142,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: acd61086c35f71446b09d084acc5dec4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  damage: 2
+  damage: 6
   heal: 0
   cost: 1
   freezing: 0
-  cooldown: 0
+  cooldown: 4
   nameC: flurry
   IsAttack: 1
 --- !u!1 &2609200554743005918

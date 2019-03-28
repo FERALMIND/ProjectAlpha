@@ -14,7 +14,7 @@ public class GameManager : MonoBehaviour
     {
         handCards = FindObjectsOfType<Card>();
         foreach (Card c in handCards)
-            c.SetActive();
+            c.SetCardsActive(true);
     }
 
     public void PlusCardInList(GameObject card)

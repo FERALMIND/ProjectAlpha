@@ -6,15 +6,26 @@ public class BehaviourEnemy : MonoBehaviour
     public Stats player;
     public GameObject moveBtn;
     public CardCanvas cardCanvas;
-    public GameObject card;
-    public BotEnemyAI bot;
+    public BotEnemyAI bot; //AI of bot
     public bool IsBot; //real or bot enemy
+
+    private GameObject card;
+    private int sumDamage = 0, sumHeal = 0, sumCost = 0, sumFreeze = 0; //Sum of card's stats
+
     //get the select card from bot or real enemy
-   public void GetCard()
+    public void GetCard()
    {
         if (IsBot)
         {
-            card = bot.ChooseCard();
+            card = bot.ChooseCard(); //Choose card by AI
+            if (sumCost + card.GetComponent<Card>().cost <= GetComponent<Stats>().curMP)
+            {
+                //Plus to final result
+                sumDamage += card.GetComponent<Card>().damage;
+                sumHeal += card.GetComponent<Card>().heal;
+                sumCost += card.GetComponent<Card>().cost;
+                sumFreeze += card.GetComponent<Card>().freezing;
+            }
         }
 
     }
@@ -51,13 +62,14 @@ public class BehaviourEnemy : MonoBehaviour
         if (random == 1) GetComponent<AnimationsController>().MakeHealAnim();
 
 
+        int randomNumCards = Random.Range(0, 6);
+        for(int i = 0; i < randomNumCards; i++)
+            GetCard();
 
-        GetCard();
-
-        player.CousDamage(card.GetComponent<Card>().damage);
-        player.PlusFreeze(card.GetComponent<Card>().freezing);
-        GetComponent<Stats>().UseProtect(card.GetComponent<Card>().heal);
-        GetComponent<Stats>().UseMP(card.GetComponent<Card>().cost);
+        player.CousDamage(sumDamage);
+        player.PlusFreeze(sumFreeze);
+        GetComponent<Stats>().UseProtect(sumHeal);
+        GetComponent<Stats>().UseMP(sumCost);
         yield return new WaitForSeconds(2f);
 
         //Set player settings
@@ -75,21 +87,21 @@ public class BehaviourEnemy : MonoBehaviour
 
     private void SetPlayerSettings()
     {
-        moveBtn.GetComponent<MoveButton>().SetActive();
-        cardCanvas.NewHandCards();
-        moveBtn.SetActive(true);
-        player.PlusRandMana();
-    }
-
-    // Start is called before the first frame update
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
+        sumDamage = 0;
+        sumHeal = 0;
+        sumCost = 0;
+        sumFreeze = 0;
+        if (!player.IsFreeze())
+        {
+            moveBtn.GetComponent<MoveButton>().SetActive();
+            cardCanvas.NewHandCards();
+            moveBtn.SetActive(true);
+            player.PluStepMana();
+        }
+        else
+        {
+            player.GetComponent<Stats>().SetStartFreeze();
+            MakeStep();
+        }
     }
 }

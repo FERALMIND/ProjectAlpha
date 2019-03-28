@@ -32,7 +32,8 @@ public class DeckManager : MonoBehaviour
         playerStartPack.Add(0, 9);
         playerStartPack.Add(1, 9);
         playerStartPack.Add(2, 9);
-        playerStartPack.Add(3, 9);
+        playerStartPack.Add(3, 5);
+        playerStartPack.Add(4, 4);
     }
     void Awake()
     {
