@@ -4,8 +4,7 @@ using UnityEngine.UI;
 
 public class MoveButton : MonoBehaviour
 {
-    public int sumDamage = 0, sumHeal = 0, sumCost = 0, sumFreeze = 0; //Sum of stats
-
+  
     public GameManager gameManager;
     public BehaviourEnemy enemyAI;
     public Stats enemy; //Enemy on the field
@@ -24,19 +23,7 @@ public class MoveButton : MonoBehaviour
                 c.GetComponent<Image>().enabled = false;
                 c.GetComponent<Button>().enabled = false;
             }
-
-
-            //Change stats of player and enemy
-            enemy.CousDamage(sumDamage);
-            enemy.PlusFreeze(sumFreeze);
-            player.UseProtect(sumHeal);
-            player.UseMP(sumCost);
-
-            //Reset values
-            sumDamage = 0;
-            sumHeal = 0;
-            sumCost = 0;
-            sumFreeze = 0;
+                                           
             gameManager.SetNullCards(); //Set null cards for player
 
             //Start enemy Behavior
