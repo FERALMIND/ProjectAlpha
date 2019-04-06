@@ -17,9 +17,9 @@ public class AnimationsController : MonoBehaviour
     {
         if (IsPlayer)
         {
-            GetComponent<Animator>().Play("Demo2"); //Punch
-        } else 
-        GetComponent<Animator>().Play("Armature|Kharatov_Ex1"); //Punch
+            characterAnimator.Play("Demo2"); //Punch
+        } else
+            characterAnimator.Play("Armature|Kharatov_Ex1"); //Punch
     }
 
 
@@ -27,10 +27,10 @@ public class AnimationsController : MonoBehaviour
     {
         if (IsPlayer)
         {
-            GetComponent<Animator>().Play("Demo1"); //Punch
+            characterAnimator.Play("Demo1"); //Punch
         }
         else
-            GetComponent<Animator>().Play("Armature|Kharatov_Ex2"); //Heal
+            characterAnimator.Play("Armature|Kharatov_Ex2"); //Heal
     }
 
 
