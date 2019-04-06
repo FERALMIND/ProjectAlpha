@@ -23,17 +23,18 @@ public class DeckManager : MonoBehaviour
     
     public GameObject[] cards; //Array of all cards
     public GameObject[] deckCards; //Deck of standart cards 
-    public Dictionary<int, int> playerStartPack = new Dictionary<int, int>();// number of cards and name card
+    public Dictionary<string, int> playerStartPack = new Dictionary<string, int>();// number of cards and name card
     public List<CooldownCard> cooldCards = new List<CooldownCard>();//list of cards in the сooldown
+    public List<GameObject> resetCard = new List<GameObject>();
     public int top = 36; //Top of the deck, pick up cards from here
 
     public void FillingPlayerStartPack()//did not consider the attitude
     {
-        playerStartPack.Add(0, 9);
-        playerStartPack.Add(1, 9);
-        playerStartPack.Add(2, 9);
-        playerStartPack.Add(3, 5);
-        playerStartPack.Add(4, 4);
+        playerStartPack.Add("flurry",9);
+        playerStartPack.Add("frost bolt", 9);
+        playerStartPack.Add("heal potion", 9);
+        playerStartPack.Add("ice lance", 5);
+        playerStartPack.Add("invisibility", 4);
     }
     void Awake()
     {
@@ -46,7 +47,13 @@ public class DeckManager : MonoBehaviour
             
             for (int i = 0; i < playerStartPack[v]; i++)
             {
-                deckCards[t] = cards[v];
+                foreach (GameObject c in cards)
+                {
+                    if (c.GetComponent < Card>().nameC.Equals(v))
+                    {
+                        deckCards[t] = c; //Equal prefab to the bottom of deck
+                    }
+                }
                 t++;
             }
         }
@@ -139,6 +146,7 @@ public class DeckManager : MonoBehaviour
         else if (c.GetComponent<Card>().cooldown < 0)
         {
             Debug.Log(c.name +  " (card) left from the game");
+            resetCard.Add(c);
             Destroy(c);
             //left the game
         }

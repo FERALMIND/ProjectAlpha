@@ -71,16 +71,16 @@ public class Card : MonoBehaviour
 
     private bool IsEnoughMana()
     {
-        return (moveBtn.sumCost + cost <= player.GetComponent<Stats>().curMP);
+        return (player.GetComponent<Stats>().curMP-cost>=0);
     }
 
     private void PlusToFinalStats()
     {
         //Set plus to sumStats
-        moveBtn.sumDamage += damage;
-        moveBtn.sumHeal += heal;
-        moveBtn.sumCost += cost;
-        moveBtn.sumFreeze += freezing;
+        moveBtn.enemy.CousDamage(damage);
+        moveBtn.player.UseProtect(heal);
+        moveBtn.player.UseMP(cost);
+        moveBtn.enemy.PlusFreeze(freezing);
     }
 
     private void CheckEffects()
@@ -89,9 +89,22 @@ public class Card : MonoBehaviour
         if (nameC.Equals("invisibility"))
             moveBtn.player.invulnerability = true;
         if (nameC.Equals("ice lance") && moveBtn.player.IsFreeze())
-            moveBtn.sumDamage += 2;
+            moveBtn.enemy.CousDamage(3);
         if (nameC.Equals("flurry"))
-            bullet.ThrowSphere();
+            for (int i = 0; i < 3; i++)
+            {
+                moveBtn.enemy.CousDamage(2);
+                bullet.ThrowSphere();
+            }
+        if (nameC.Equals("mana potion"))
+        {
+            moveBtn.player.curMP += 5;
+        }
+        if (nameC.Equals("blizzard"))
+        {
+            moveBtn.enemy.CousDamage(2);//then you may have to expand
+        }
+
     }
 }
 
