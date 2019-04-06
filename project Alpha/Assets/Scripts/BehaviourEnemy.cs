@@ -10,37 +10,35 @@ public class BehaviourEnemy : MonoBehaviour
     public bool IsBot; //real or bot enemy
 
     private GameObject card;
-    private int sumDamage = 0, sumHeal = 0, sumCost = 0, sumFreeze = 0; //Sum of card's stats
+    
 
     //get the select card from bot or real enemy
-    public void GetCard()
+    public IEnumerator GetCard()
    {
+ 
+        moveBtn.SetActive(false); //Move button off
+
         if (IsBot)
-        {
-            card = bot.ChooseCard(); //Choose card by AI
-            if (sumCost + card.GetComponent<Card>().cost <= GetComponent<Stats>().curMP)
+         {
+            int randomNumCards = Random.Range(0, 6);
+            int i=0;
+            while (i < randomNumCards && bot.ChooseCard()!=-1)
             {
-                //Plus to final result
-                sumDamage += card.GetComponent<Card>().damage;
-                sumHeal += card.GetComponent<Card>().heal;
-                sumCost += card.GetComponent<Card>().cost;
-                sumFreeze += card.GetComponent<Card>().freezing;
+                card = bot.cards[bot.ChooseCard()];
+
+                StartCoroutine(Step());
+                i++;
             }
+
         }
-
+        yield return new WaitForSeconds(5f);
+        SetPlayerSettings();
     }
-
-    private bool FindByName(string name)
-    {
-        return GameObject.Find(name)==null;
-    }
-
-
 
     public void MakeStep() //Enemy make his step
     {
         if (!GetComponent<Stats>().IsFreeze()) //Pass step or no
-            StartCoroutine(Step()); //Step
+            StartCoroutine(GetCard()); //Step
         else
         {
             StartCoroutine(PassStep()); //Pass
@@ -50,7 +48,7 @@ public class BehaviourEnemy : MonoBehaviour
 
     private IEnumerator Step()
     {
-        moveBtn.SetActive(false); //Move button off
+        
 
         //Fake animations
         int random = Random.Range(0, 2);
@@ -61,19 +59,12 @@ public class BehaviourEnemy : MonoBehaviour
         if (random == 0) GetComponent<AnimationsController>().MakeDamageAnim();
         if (random == 1) GetComponent<AnimationsController>().MakeHealAnim();
 
+        player.CousDamage(card.GetComponent<Card>().damage);
+        player.PlusFreeze(card.GetComponent<Card>().freezing);
 
-        int randomNumCards = Random.Range(0, 6);
-        for(int i = 0; i < randomNumCards; i++)
-            GetCard();
+        GetComponent<Stats>().UseProtect(card.GetComponent<Card>().heal);
+        GetComponent<Stats>().UseMP(card.GetComponent<Card>().cost);
 
-        player.CousDamage(sumDamage);
-        player.PlusFreeze(sumFreeze);
-        GetComponent<Stats>().UseProtect(sumHeal);
-        GetComponent<Stats>().UseMP(sumCost);
-        yield return new WaitForSeconds(2f);
-
-        //Set player settings
-        SetPlayerSettings();
     }
 
     private IEnumerator PassStep()
@@ -87,10 +78,7 @@ public class BehaviourEnemy : MonoBehaviour
 
     private void SetPlayerSettings()
     {
-        sumDamage = 0;
-        sumHeal = 0;
-        sumCost = 0;
-        sumFreeze = 0;
+
         if (!player.IsFreeze())
         {
             moveBtn.GetComponent<MoveButton>().SetActive();
