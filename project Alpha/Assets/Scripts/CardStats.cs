@@ -3,11 +3,18 @@
 [CreateAssetMenu(fileName = "New Card", menuName = "Card")]
 public class CardStats : ScriptableObject
 {
-    //Enum for type of card
-    public enum CardTypes
+    //Enum for class (ability, equipment) of card
+    public enum CardClass
     {
        A,
-       B
+       E
+    };
+
+    //Type of card (freezing,)
+    public enum CardType
+    {
+        Freezing,
+        B
     };
 
     public Mesh cardModel; //Model of card
@@ -21,8 +28,8 @@ public class CardStats : ScriptableObject
     public int cost;
     public int freezing;
     public int cooldown;
-    public CardTypes typeCard;
+    public CardType cardType;
+    public CardClass cardClass;
     public int coolDownStat;
-
 
 }

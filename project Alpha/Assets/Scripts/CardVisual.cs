@@ -20,7 +20,7 @@ public class CardVisual : MonoBehaviour
         nameCard.text = cardStats.name;
         discriptionCard.text = cardStats.discription;
         manaCard.text = cardStats.cost.ToString();
-        typeCard.text = cardStats.typeCard.ToString();
+        typeCard.text = cardStats.cardClass.ToString();
         coolDownStat.text = cardStats.coolDownStat.ToString();
         cardModel.mesh = cardStats.cardModel;
     }
