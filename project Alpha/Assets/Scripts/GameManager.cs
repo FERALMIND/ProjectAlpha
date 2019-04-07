@@ -21,16 +21,5 @@ public class GameManager : MonoBehaviour
         gameTime.text = (time.ToString() + ":" + seconds);
     }
 
-    //Set Start settings
-    public void SetNullCards()
-    {
-        handCards = FindObjectsOfType<Card>();
-        foreach (Card c in handCards)
-            c.SetCardsActive(true);
-    }
-
-    public void PlusCardInList(GameObject card)
-    {
-        deck.SendCard(card); //Send card to one of decks
-    }
+    //method PlusCardInList removed, Card.cs should be updated at line 46     
 }
