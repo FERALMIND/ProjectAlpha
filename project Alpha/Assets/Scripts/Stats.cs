@@ -21,15 +21,11 @@ public class Stats : MonoBehaviour
 
     private void Start()
     {
+
         freezeStatus = 0;
-        foreach(Image img in hpImg)
-            img.fillAmount = curHP / hp;
-        foreach (Image img in mpImg)
-            img.fillAmount = curMP / mp;
-        foreach (Text txt in manaText)
-            txt.text = curMP.ToString();
-        foreach (Text txt in hpTxt)
-            txt.text = curHP.ToString();
+        ChangeManaVisual();
+        ChangeHealthVisual();
+
     }
 
     public void UseProtect(float protect) // change amount of health after use protect
@@ -44,10 +40,7 @@ public class Stats : MonoBehaviour
         {
             curHP = hp;
         }
-        foreach (Image img in hpImg)
-            img.fillAmount = curHP / hp;
-        foreach (Text txt in hpTxt)
-            txt.text = curHP.ToString();
+        ChangeHealthVisual();
     }
 
     public void CousDamage(float dam) // change amount of health after causing damage
@@ -61,50 +54,17 @@ public class Stats : MonoBehaviour
             damage = dam - protect;
             curHP -= damage;
             protect = 0;
-            foreach (Image img in hpImg)
-                img.fillAmount = curHP / hp;
-            foreach (Text txt in hpTxt)
-                txt.text = curHP.ToString();
-            foreach (Text txt in manaText)
-                txt.text = curMP.ToString();
+            ChangeManaVisual();
+            ChangeHealthVisual();
         }
-    }
-
-    public void RecoveryMP(float n_mp)  // increase mp 
-    {
-        if (curMP == mp) { }
-        else if (curMP + n_mp <= mp)
-        {
-            curMP += n_mp;
-
-        }
-        else if (curMP + n_mp > mp)
-        {
-            curMP = mp;
-        }
-        foreach (Image img in mpImg)
-            img.fillAmount = curMP / mp;
-        foreach (Text txt in manaText)
-            txt.text = curMP.ToString();
     }
 
     public void UseMP(float price)  // use mp to buy card
     {
         curMP -= price;
-        foreach (Image img in mpImg)
-            img.fillAmount = curMP / mp;
-        foreach (Text txt in manaText)
-            txt.text = curMP.ToString();
+        ChangeManaVisual();
     }
-
-    public void ChangeMP(float price)  //change MP in HPBar after move
-    {
-        foreach (Image img in mpImg)
-            img.fillAmount = curMP / mp;
-        foreach (Text txt in manaText)
-            txt.text = curMP.ToString();
-    }
-
+    
     public void PlusFreeze(int freeze)
     {
         freezeStatus += freeze;
@@ -131,10 +91,27 @@ public class Stats : MonoBehaviour
         {
             curMP = 10;
         }
+        ChangeManaVisual();
+    }
+
+    public void ChangeManaVisual()
+    {
+
         foreach (Image img in mpImg)
             img.fillAmount = curMP / mp;
         foreach (Text txt in manaText)
             txt.text = curMP.ToString();
+
+    }
+
+    public void ChangeHealthVisual()
+    {
+
+        foreach (Image img in hpImg)
+            img.fillAmount = curHP / hp;
+        foreach (Text txt in hpTxt)
+            txt.text = curHP.ToString();
+
     }
 }
 
