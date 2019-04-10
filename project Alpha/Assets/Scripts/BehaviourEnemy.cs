@@ -59,11 +59,11 @@ public class BehaviourEnemy : MonoBehaviour
         if (random == 0) GetComponent<AnimationsController>().MakeDamageAnim();
         if (random == 1) GetComponent<AnimationsController>().MakeHealAnim();
 
-        player.CousDamage(card.GetComponent<Card>().damage);
-        player.PlusFreeze(card.GetComponent<Card>().freezing);
+        player.CousDamage(card.GetComponent<Card>().cardStat.damage);
+        player.PlusFreeze(card.GetComponent<Card>().cardStat.freezing);
 
-        GetComponent<Stats>().UseProtect(card.GetComponent<Card>().heal);
-        GetComponent<Stats>().UseMP(card.GetComponent<Card>().cost);
+        GetComponent<Stats>().UseProtect(card.GetComponent<Card>().cardStat.heal);
+        GetComponent<Stats>().UseMP(card.GetComponent<Card>().cardStat.cost);
 
     }
 

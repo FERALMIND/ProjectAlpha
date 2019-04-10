@@ -51,7 +51,7 @@ public class BotEnemyAI : MonoBehaviour
     private int ChooseAttack() {
         for (int i = 0; i < 6; i++)
         {
-            if (cards[i].GetComponent<Card>().damage>0 && GetComponent<Stats>().curMP > cards[i].GetComponent<Card>().cost)
+            if (cards[i].GetComponent<CardStats>().damage>0 && GetComponent<Stats>().curMP > cards[i].GetComponent<CardStats>().cost)
             {
                 return i;
             }
@@ -63,7 +63,7 @@ public class BotEnemyAI : MonoBehaviour
     {
         for (int i = 0; i < 6; i++)
         {
-            if (cards[i].GetComponent<Card>().heal>0 && GetComponent<Stats>().curMP > cards[i].GetComponent<Card>().cost)
+            if (cards[i].GetComponent<CardStats>().heal>0 && GetComponent<Stats>().curMP > cards[i].GetComponent<CardStats>().cost)
             {
                 return i;
             }

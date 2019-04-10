@@ -31,5 +31,7 @@ public class CardStats : ScriptableObject
     public CardType cardType;
     public CardClass cardClass;
     public int coolDownStat;
+    public bool IsAttack;
+    public string nameC = ""; //Name of card
 
 }

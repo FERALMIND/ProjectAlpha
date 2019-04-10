@@ -5,16 +5,17 @@ using UnityEngine.UI;
 
 public class Card : MonoBehaviour
 {
-    public int damage, heal, cost, freezing, cooldown; //Stats of card
-    public string nameC = ""; //Name of card
-    public bool IsAttack;
+    //public int damage, heal, cost, freezing, cooldown; //Stats of card
+    //public string nameC = ""; //Name of card
+    //public bool IsAttack;
    
     private GameObject player;
     private MoveButton moveBtn;
     private GameManager gameManager;
     private CardCanvas cardCanvas;
     private BulletBehavior bullet;
-
+    private DeckManager deckMan;
+    public CardStats cardStat;
 
     void Start()
     {
@@ -23,27 +24,30 @@ public class Card : MonoBehaviour
         moveBtn = FindObjectOfType<MoveButton>();
         gameManager = FindObjectOfType<GameManager>();
         cardCanvas = FindObjectOfType<CardCanvas>();
+        deckMan= FindObjectOfType<DeckManager>();
+        cardStat= FindObjectOfType<CardStats>();
         // Set stats text on card
-        GetComponentInChildren<Text>().text = nameC;
+        GetComponentInChildren<Text>().text = cardStat.nameC;
     }
 
-    public void CardClick()
+    public void CardClick(GameObject p, GameObject e)
     {
 
-        if (IsEnoughMana())
+        if (p.GetComponent<Stats>().curMP - cardStat.cost >= 0)
         {
             //Animations
-            if (IsAttack) //If card for attack => attack anim 
-                player.GetComponent<AnimationsController>().MakeDamageAnim();
-            else player.GetComponent<AnimationsController>().MakeHealAnim();
+            if (cardStat.IsAttack) //If card for attack => attack anim 
+                p.GetComponent<AnimationsController>().MakeDamageAnim();
+            else p.GetComponent<AnimationsController>().MakeHealAnim();
 
-            PlusToFinalStats();
-            CheckEffects();
+            PlusToFinalStats(p,e );
+            CheckEffects(p, e);
 
             //Set card to not active
             SetCardsActive(false);
 
-            gameManager.PlusCardInList(gameObject); //Processing card
+            deckMan.SendCard(gameObject);
+            //gameManager.PlusCardInList(gameObject); //Processing card
             cardCanvas.AdPlaceToInst(gameObject.transform.localPosition); //Add vector to instantiate new
         }
 
@@ -64,45 +68,41 @@ public class Card : MonoBehaviour
         }
     }
 
-    private void SetDisable()
-    {
-
-    }
-
+  
     private bool IsEnoughMana()
     {
-        return (player.GetComponent<Stats>().curMP-cost>=0);
+        return (player.GetComponent<Stats>().curMP-cardStat.cost>=0);
     }
 
-    private void PlusToFinalStats()
+    private void PlusToFinalStats(GameObject p, GameObject e)
     {
         //Set plus to sumStats
-        moveBtn.enemy.CousDamage(damage);
-        moveBtn.player.UseProtect(heal);
-        moveBtn.player.UseMP(cost);
-        moveBtn.enemy.PlusFreeze(freezing);
+        e.GetComponent<Stats>().CousDamage(cardStat.damage);
+        p.GetComponent<Stats>().UseProtect(cardStat.heal);
+        p.GetComponent<Stats>().UseMP(cardStat.cost);
+        e.GetComponent<Stats>().PlusFreeze(cardStat.freezing);
     }
 
-    private void CheckEffects()
+    private void CheckEffects(GameObject p, GameObject e)
     {
         //Some effects
-        if (nameC.Equals("invisibility"))
-            moveBtn.player.invulnerability = true;
-        if (nameC.Equals("ice lance") && moveBtn.player.IsFreeze())
-            moveBtn.enemy.CousDamage(3);
-        if (nameC.Equals("flurry"))
+        if (cardStat.nameC.Equals("invisibility"))
+            p.GetComponent<Stats>().invulnerability = true;
+        if (cardStat.nameC.Equals("ice lance") && moveBtn.player.IsFreeze())
+            e.GetComponent<Stats>().CousDamage(3);
+        if (cardStat.nameC.Equals("flurry"))
             for (int i = 0; i < 3; i++)
             {
-                moveBtn.enemy.CousDamage(2);
+                e.GetComponent<Stats>().CousDamage(2);
                 bullet.ThrowSphere();
             }
-        if (nameC.Equals("mana potion"))
+        if (cardStat.nameC.Equals("mana potion"))
         {
-            moveBtn.player.curMP += 5;
+            p.GetComponent<Stats>().curMP += 5;
         }
-        if (nameC.Equals("blizzard"))
+        if (cardStat.nameC.Equals("blizzard"))
         {
-            moveBtn.enemy.CousDamage(2);//then you may have to expand
+            e.GetComponent<Stats>().CousDamage(2);//then you may have to expand
         }
 
     }

@@ -24,7 +24,7 @@ public class MoveButton : MonoBehaviour
                 c.GetComponent<Button>().enabled = false;
             }
                                            
-            gameManager.SetNullCards(); //Set null cards for player
+            //gameManager.SetNullCards(); //Set null cards for player
 
             //Start enemy Behavior
             enemy.PluStepMana();
