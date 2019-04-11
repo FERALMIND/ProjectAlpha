@@ -146,10 +146,10 @@ MonoBehaviour:
       Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
   m_FontData:
     m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
-    m_FontSize: 5
+    m_FontSize: 12
     m_FontStyle: 0
     m_BestFit: 0
-    m_MinSize: 5
+    m_MinSize: 1
     m_MaxSize: 40
     m_Alignment: 4
     m_AlignByGeometry: 0
@@ -247,6 +247,7 @@ GameObject:
   - component: {fileID: 6248092174370315879}
   - component: {fileID: 1168810098761607753}
   - component: {fileID: 2174871847542278917}
+  - component: {fileID: 7852178344616223482}
   m_Layer: 0
   m_Name: CardTemplate
   m_TagString: Untagged
@@ -281,13 +282,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: acd61086c35f71446b09d084acc5dec4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  damage: 0
-  heal: 0
-  cost: 0
-  freezing: 0
-  cooldown: 0
-  nameC: 
-  IsAttack: 0
+  cardStat: {fileID: 0}
 --- !u!114 &2174871847542278917
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -301,12 +296,59 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   cardStats: {fileID: 0}
-  cardModel: {fileID: 0}
-  nameCard: {fileID: 0}
-  discriptionCard: {fileID: 0}
-  manaCard: {fileID: 0}
-  typeCard: {fileID: 0}
-  coolDownStat: {fileID: 0}
+  nameCard: {fileID: 2163206823526395895}
+  discriptionCard: {fileID: 2207640789411586372}
+  manaCard: {fileID: 5646999561479025206}
+  typeCard: {fileID: 1662878238919527662}
+  coolDownStat: {fileID: 2616764197699083373}
+--- !u!114 &7852178344616223482
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3284692228587944754}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1862395651, guid: f70555f144d8491a825f0804e09c671c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Delegates:
+  - eventID: 2
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 3767567654277888486}
+          m_MethodName: DraggCard
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+      m_TypeName: UnityEngine.EventSystems.EventTrigger+TriggerEvent, UnityEngine.UI,
+        Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+  - eventID: 3
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 3767567654277888486}
+          m_MethodName: PushCard
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+      m_TypeName: UnityEngine.EventSystems.EventTrigger+TriggerEvent, UnityEngine.UI,
+        Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+  delegates: []
 --- !u!1 &4347171214339001776
 GameObject:
   m_ObjectHideFlags: 0
@@ -344,7 +386,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.54569244}
   m_AnchorMax: {x: 0.15917654, y: 0.99300003}
-  m_AnchoredPosition: {x: 0.657074, y: -0.05773163}
+  m_AnchoredPosition: {x: 0.65704346, y: -0.05773163}
   m_SizeDelta: {x: 1.4238224, y: 2.2285774}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6293775000641907475
@@ -463,7 +505,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.070772626, y: 0.52463}
   m_AnchorMax: {x: 0.9096191, y: 1}
-  m_AnchoredPosition: {x: 0.530777, y: -0.29302216}
+  m_AnchoredPosition: {x: 0.53079224, y: -0.29302216}
   m_SizeDelta: {x: 1.8881757, y: 0.5725146}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6720126046099841742
@@ -515,6 +557,7 @@ GameObject:
   - component: {fileID: 7608211474511853732}
   - component: {fileID: 4750330267444900630}
   - component: {fileID: 8927521454337829878}
+  - component: {fileID: 3767567654277888486}
   m_Layer: 0
   m_Name: CardCanvas
   m_TagString: Untagged
@@ -602,6 +645,22 @@ MonoBehaviour:
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
+--- !u!114 &3767567654277888486
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7037023810085446443}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d7c177f1452bcf4096632c372ca265b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  player: {fileID: 0}
+  enemy: {fileID: 0}
+  visualCard: {fileID: 7608211474511853732}
+  card: {fileID: 1168810098761607753}
 --- !u!1 &7729892362241848137
 GameObject:
   m_ObjectHideFlags: 0
@@ -636,7 +695,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.14656866, y: 0.30164796}
   m_AnchorMax: {x: 0.8523841, y: 0.5087396}
-  m_AnchoredPosition: {x: 0.013292313, y: 0.2503891}
+  m_AnchoredPosition: {x: 0.013290405, y: 0.2503891}
   m_SizeDelta: {x: 0.26698557, y: 0.22990611}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6450982669891205773
@@ -748,10 +807,10 @@ MonoBehaviour:
       Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
   m_FontData:
     m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
-    m_FontSize: 5
+    m_FontSize: 10
     m_FontStyle: 0
     m_BestFit: 0
-    m_MinSize: 5
+    m_MinSize: 1
     m_MaxSize: 40
     m_Alignment: 4
     m_AlignByGeometry: 0
@@ -794,7 +853,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.14656866, y: 0.51444787}
   m_AnchorMax: {x: 0.8523841, y: 0.7251196}
-  m_AnchoredPosition: {x: 0.008348465, y: -0.0402565}
+  m_AnchoredPosition: {x: 0.008346558, y: -0.0402565}
   m_SizeDelta: {x: 0.26839045, y: -0.06818701}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3165446962709786337

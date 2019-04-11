@@ -20,9 +20,10 @@ public class CooldownCard //card and сooldown points
 }
 public class DeckManager : MonoBehaviour
 {
-    
-    public GameObject[] cards; //Array of all cards
-    public GameObject[] deckCards; //Deck of standart cards 
+
+    public GameObject cardTemplate;
+    public CardStats[] cards; //Array of all types of cards
+    public CardStats[] deckCards; //Deck of game cards 
     public Dictionary<string, int> playerStartPack = new Dictionary<string, int>();// number of cards and name card
     public List<CooldownCard> cooldCards = new List<CooldownCard>();//list of cards in the сooldown
     public List<GameObject> resetCard = new List<GameObject>();
@@ -33,45 +34,54 @@ public class DeckManager : MonoBehaviour
         playerStartPack.Add("flurry",9);
         playerStartPack.Add("frost bolt", 9);
         playerStartPack.Add("heal potion", 9);
-        playerStartPack.Add("ice lance", 5);
         playerStartPack.Add("invisibility", 4);
+        playerStartPack.Add("ice lance", 5);
+        
     }
     void Awake()
     {
         
         FillingPlayerStartPack();
-        deckCards = new GameObject[top];
+        deckCards = new CardStats[top];
+
         int t = 0;
         foreach (var v in playerStartPack.Keys)
         {
             
             for (int i = 0; i < playerStartPack[v]; i++)
             {
-                foreach (GameObject c in cards)
+                foreach (CardStats c in cards)
                 {
-                    if (c.GetComponent <Card>().cardStat.nameC.Equals(v))
+                    if (c.name.Equals(v))
                     {
-                        deckCards[t] = c; //Equal prefab to the bottom of deck
+                        deckCards[t] = c;
                     }
                 }
                 t++;
             }
         }
+        
+       
+        
+
+        
         for (int i = deckCards.Length - 1; i >= 1; i--)//random o cards
         {
             int j = Random.Range(0, i + 1);
 
-            GameObject tmp = deckCards[j];
+            CardStats tmp = deckCards[j];
             deckCards[j] = deckCards[i];
             deckCards[i] = tmp;
         }
+        
+
 
     }
 
     //Get card from top of the deck
-    public GameObject GetCard() 
+    public CardStats GetCard() 
     {
-        GameObject temp = deckCards[top-1];
+        CardStats temp = deckCards[top-1];
         deckCards[top - 1] = null;
         top--;
         return temp;
@@ -81,16 +91,15 @@ public class DeckManager : MonoBehaviour
     public void PutCard(GameObject oldCard)
     {
         //Array offset 1 element to the right
-        GameObject last = deckCards[deckCards.Length - 1];
         for (int i = deckCards.Length - 2; i >= 0; i--)
         {
             deckCards[i + 1] = deckCards[i];
         }
 
         //Search prefab which equels oldCard
-        foreach (GameObject c in cards)
+        foreach (CardStats c in cards)
         {
-            if (c.GetComponent<Card>().cardStat.nameC.Equals(oldCard.GetComponent<Card>().cardStat.nameC))
+            if (c.name.Equals(oldCard.GetComponent<Card>().cardStat.name))
             {
                 deckCards[0] = c; //Equal prefab to the bottom of deck
             }
@@ -119,23 +128,21 @@ public class DeckManager : MonoBehaviour
     {
         if (c.GetComponent<Card>().cardStat.cooldown >0) //If card has cd
         {
-            GameObject temp = null;
-            foreach (GameObject ca in cards)
+            GameObject temp = cardTemplate;
+            foreach (CardStats ca in cards)
             {
-                if (ca.GetComponent<Card>().cardStat.nameC.Equals(c.GetComponent<Card>().cardStat.nameC))
+                if (ca.name.Equals(c.GetComponent<Card>().cardStat.name))
                 {
-                    temp = ca; //Equal prefab
+                    temp.GetComponent<Card>().cardStat = ca;
                 }
             }
             CooldownCard car = new CooldownCard(temp.GetComponent< Card>().cardStat.cooldown, temp);
             cooldCards.Add(car);
-            Destroy(c);
             Debug.Log(temp.name + " (card) go to the cd");
         }
         else if (c.GetComponent<Card>().cardStat.cooldown == 0) 
         {
             PutCard(c); //Put card to the bottom
-            Destroy(c); //Destroy card on scene for optimization
             Debug.Log(c.name + " (card) go to the bottom");
             //Without cd return to the deck
         }
@@ -143,7 +150,6 @@ public class DeckManager : MonoBehaviour
         {
             Debug.Log(c.name +  " (card) left from the game");
             resetCard.Add(c);
-            Destroy(c);
             //left the game
         }
 

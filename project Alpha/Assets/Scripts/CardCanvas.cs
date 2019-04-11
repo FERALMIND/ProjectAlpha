@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class CardCanvas : MonoBehaviour
 {
+    public GameObject[] handCards;
 
     private DeckManager deck;
     private Vector3[] placesToInst;
@@ -21,19 +22,29 @@ public class CardCanvas : MonoBehaviour
 
     public void NewHandCards()
     {
+        
         int x = -200, y = -350;
         for (int i = 0; i < 6; i++)
         {
             if (IsStart)
             {
-                GameObject card = Instantiate(deck.GetCard(), new Vector3(x, y, 0), Quaternion.identity) as GameObject;
-                card.transform.SetParent(GameObject.FindGameObjectWithTag("CanvasCard").transform, false);
-            } else
-            if (placesToInst[i].y != 0 )
-            {
-                GameObject card = Instantiate(deck.GetCard(), placesToInst[i], Quaternion.identity) as GameObject; //Place cards to void places
-                card.transform.SetParent(GameObject.FindGameObjectWithTag("CanvasCard").transform, false);
+                handCards[i].GetComponent<Card>().cardStat = deck.GetCard();
+                handCards[i].GetComponent<CardVisual>().SetVisual();
+                //GameObject card = Instantiate(deck.GetCard(), new Vector3(x, y, 0), Quaternion.identity) as GameObject;
+                //card.transform.SetParent(GameObject.FindGameObjectWithTag("CanvasCard").transform, false);
+
             }
+            else
+            {
+                if (!handCards[i].GetComponentInChildren<Canvas>().enabled)
+                {
+                    handCards[i].GetComponent<Card>().cardStat = deck.GetCard();
+                    handCards[i].GetComponentInChildren<Canvas>().enabled = true;
+                    //GameObject card = Instantiate(deck.GetCard(), placesToInst[i], Quaternion.identity) as GameObject; //Place cards to void places
+                    //card.transform.SetParent(GameObject.FindGameObjectWithTag("CanvasCard").transform, false);
+                }
+            }
+
             x += 180;
         }
         if(!IsStart)

@@ -9,7 +9,7 @@ public class BehaviourEnemy : MonoBehaviour
     public BotEnemyAI bot; //AI of bot
     public bool IsBot; //real or bot enemy
 
-    private GameObject card;
+    private CardStats card;
     
 
     //get the select card from bot or real enemy
@@ -59,11 +59,11 @@ public class BehaviourEnemy : MonoBehaviour
         if (random == 0) GetComponent<AnimationsController>().MakeDamageAnim();
         if (random == 1) GetComponent<AnimationsController>().MakeHealAnim();
 
-        player.CousDamage(card.GetComponent<Card>().cardStat.damage);
-        player.PlusFreeze(card.GetComponent<Card>().cardStat.freezing);
+        player.CousDamage(card.damage);
+        player.PlusFreeze(card.freezing);
 
-        GetComponent<Stats>().UseProtect(card.GetComponent<Card>().cardStat.heal);
-        GetComponent<Stats>().UseMP(card.GetComponent<Card>().cardStat.cost);
+        GetComponent<Stats>().UseProtect(card.heal);
+        GetComponent<Stats>().UseMP(card.cost);
 
     }
 

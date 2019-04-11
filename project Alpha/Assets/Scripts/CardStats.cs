@@ -6,8 +6,9 @@ public class CardStats : ScriptableObject
     //Enum for class (ability, equipment) of card
     public enum CardClass
     {
-       A,
-       E
+       Э,
+       А,
+       Р
     };
 
     //Type of card (freezing,)
@@ -30,8 +31,6 @@ public class CardStats : ScriptableObject
     public int cooldown;
     public CardType cardType;
     public CardClass cardClass;
-    public int coolDownStat;
     public bool IsAttack;
-    public string nameC = ""; //Name of card
 
 }
