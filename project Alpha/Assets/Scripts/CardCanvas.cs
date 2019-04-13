@@ -4,17 +4,13 @@ using UnityEngine;
 
 public class CardCanvas : MonoBehaviour
 {
-    public GameObject[] handCards;
+    public GameObject[] handCards; //Cards on the field (canvas' cards)
 
     private DeckManager deck;
-    private Vector3[] placesToInst;
     private bool IsStart; //Start game or no
-    private int currentPos; //pos of array vectors
 
     void Start()
     {
-        currentPos = 0;
-        placesToInst = new Vector3[6]; //6 cards
         deck = GetComponent<DeckManager>();
         IsStart = true;
         NewHandCards(); //Start game with player's hand
@@ -22,41 +18,25 @@ public class CardCanvas : MonoBehaviour
 
     public void NewHandCards()
     {
-        
-        int x = -200, y = -350;
         for (int i = 0; i < 6; i++)
         {
             if (IsStart)
             {
-                handCards[i].GetComponent<Card>().cardStat = deck.GetCard();
-                handCards[i].GetComponent<CardVisual>().SetVisual();
-                //GameObject card = Instantiate(deck.GetCard(), new Vector3(x, y, 0), Quaternion.identity) as GameObject;
-                //card.transform.SetParent(GameObject.FindGameObjectWithTag("CanvasCard").transform, false);
-
+                handCards[i].GetComponent<Card>().cardStat = deck.GetCard(); //Get card from the deck
+                handCards[i].GetComponent<CardVisual>().SetVisual(); //Set visual part of card
             }
             else
             {
-                if (!handCards[i].GetComponentInChildren<Canvas>().enabled)
+                if (!handCards[i].GetComponentInChildren<Canvas>().enabled) //If card off (has used)
                 {
-                    handCards[i].GetComponent<Card>().cardStat = deck.GetCard();
-                    handCards[i].GetComponentInChildren<Canvas>().enabled = true;
-                    //GameObject card = Instantiate(deck.GetCard(), placesToInst[i], Quaternion.identity) as GameObject; //Place cards to void places
-                    //card.transform.SetParent(GameObject.FindGameObjectWithTag("CanvasCard").transform, false);
+                    handCards[i].GetComponent<Card>().cardStat = deck.GetCard(); //Get card from the deck
+                    handCards[i].GetComponentInChildren<RectTransform>().localPosition = Vector3.zero; //Set start position of the card
+                    handCards[i].GetComponent<CardVisual>().SetVisual(); //Set visual part of card
+                    handCards[i].GetComponentInChildren<Canvas>().enabled = true; //Set card to visible
                 }
             }
-
-            x += 180;
         }
-        if(!IsStart)
-            for (int i = 0; i < placesToInst.Length; i++)
-                placesToInst[i] = new Vector3(0, 0, 0);
         IsStart = false;
-        currentPos = 0;
     }
 
-    public void AdPlaceToInst(Vector3 place)
-    {
-        placesToInst[currentPos] = place;
-        currentPos++;
-    }
 }

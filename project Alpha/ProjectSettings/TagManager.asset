@@ -8,6 +8,7 @@ TagManager:
   - MoveButTag
   - Card
   - sphere
+  - enemy
   layers:
   - Default
   - TransparentFX

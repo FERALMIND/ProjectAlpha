@@ -6,7 +6,7 @@ public class BotEnemyAI : MonoBehaviour
 {
 
     public Stats player; //Player Stats
-    public CardStats[] cards = new CardStats[6]; // array cards in hand
+    public Card[] cards = new Card[6]; // array cards in hand
     public DeckManager deck;
     public int numCard=-1; //Card number in hand
 
@@ -15,7 +15,7 @@ public class BotEnemyAI : MonoBehaviour
         //Filling cards
         for(int i = 0; i< 6; i++)
         {
-            cards[i] = deck.GetCard();
+            cards[i].cardStat = deck.GetCard();
         }
     }
 
@@ -51,7 +51,7 @@ public class BotEnemyAI : MonoBehaviour
     private int ChooseAttack() {
         for (int i = 0; i < 6; i++)
         {
-            if (cards[i].damage>0 && GetComponent<Stats>().curMP > cards[i].cost)
+            if (cards[i].cardStat.damage>0 && GetComponent<Stats>().curMP > cards[i].cardStat.cost)
             {
                 return i;
             }
@@ -63,7 +63,7 @@ public class BotEnemyAI : MonoBehaviour
     {
         for (int i = 0; i < 6; i++)
         {
-            if (cards[i].heal>0 && GetComponent<Stats>().curMP > cards[i].cost)
+            if (cards[i].cardStat.heal >0 && GetComponent<Stats>().curMP > cards[i].cardStat.cost)
             {
                 return i;
             }

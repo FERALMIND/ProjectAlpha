@@ -61,10 +61,6 @@ public class DeckManager : MonoBehaviour
             }
         }
         
-       
-        
-
-        
         for (int i = deckCards.Length - 1; i >= 1; i--)//random o cards
         {
             int j = Random.Range(0, i + 1);
@@ -138,17 +134,17 @@ public class DeckManager : MonoBehaviour
             }
             CooldownCard car = new CooldownCard(temp.GetComponent< Card>().cardStat.cooldown, temp);
             cooldCards.Add(car);
-            Debug.Log(temp.name + " (card) go to the cd");
+            //Debug.Log(temp.name + " (card) go to the cd");
         }
         else if (c.GetComponent<Card>().cardStat.cooldown == 0) 
         {
             PutCard(c); //Put card to the bottom
-            Debug.Log(c.name + " (card) go to the bottom");
+            //Debug.Log(c.name + " (card) go to the bottom");
             //Without cd return to the deck
         }
         else if (c.GetComponent<Card>().cardStat.cooldown < 0)
         {
-            Debug.Log(c.name +  " (card) left from the game");
+            //Debug.Log(c.name +  " (card) left from the game");
             resetCard.Add(c);
             //left the game
         }

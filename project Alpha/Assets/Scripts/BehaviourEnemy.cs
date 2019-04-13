@@ -9,7 +9,7 @@ public class BehaviourEnemy : MonoBehaviour
     public BotEnemyAI bot; //AI of bot
     public bool IsBot; //real or bot enemy
 
-    private CardStats card;
+    private Card card;
     
 
     //get the select card from bot or real enemy
@@ -48,7 +48,6 @@ public class BehaviourEnemy : MonoBehaviour
 
     private IEnumerator Step()
     {
-        
 
         //Fake animations
         int random = Random.Range(0, 2);
@@ -59,12 +58,7 @@ public class BehaviourEnemy : MonoBehaviour
         if (random == 0) GetComponent<AnimationsController>().MakeDamageAnim();
         if (random == 1) GetComponent<AnimationsController>().MakeHealAnim();
 
-        player.CousDamage(card.damage);
-        player.PlusFreeze(card.freezing);
-
-        GetComponent<Stats>().UseProtect(card.heal);
-        GetComponent<Stats>().UseMP(card.cost);
-
+        card.UseCard(GetComponent<Stats>(), player); //Enemy use choosing card into player (enemyStats, playerStats)
     }
 
     private IEnumerator PassStep()
@@ -88,7 +82,7 @@ public class BehaviourEnemy : MonoBehaviour
         }
         else
         {
-            player.GetComponent<Stats>().SetStartFreeze();
+            player.SetStartFreeze();
             MakeStep();
         }
     }
