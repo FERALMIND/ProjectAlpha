@@ -17,17 +17,16 @@ public class Stats : MonoBehaviour
     public Text[] hpTxt;
     public Text[] manaText;
     public bool invulnerability = false;
-
+    public EndCanvas endCanvas;
 
     private void Start()
     {
-
         freezeStatus = 0;
         ChangeManaVisual();
         ChangeHealthVisual();
 
     }
-
+    
     public void UseProtect(float protect) // change amount of health after use protect
     {
         if (curHP == hp) { }
@@ -57,6 +56,8 @@ public class Stats : MonoBehaviour
             ChangeManaVisual();
             ChangeHealthVisual();
         }
+
+        endCanvas.ifEndGame(curHP, gameObject.tag);
     }
 
     public void UseMP(float price)  // use mp to buy card

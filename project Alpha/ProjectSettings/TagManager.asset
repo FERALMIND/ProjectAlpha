@@ -9,6 +9,7 @@ TagManager:
   - Card
   - sphere
   - enemy
+  - endCanvas
   layers:
   - Default
   - TransparentFX

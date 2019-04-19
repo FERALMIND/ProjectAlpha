@@ -8,9 +8,10 @@ public class CardCanvas : MonoBehaviour
 
     private DeckManager deck;
     private bool IsStart; //Start game or no
-
+    
     void Start()
-    {
+    { 
+
         deck = GetComponent<DeckManager>();
         IsStart = true;
         NewHandCards(); //Start game with player's hand
