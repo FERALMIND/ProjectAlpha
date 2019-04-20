@@ -7,7 +7,7 @@ public class CardStats : ScriptableObject
     public enum CardClass
     {
        Э,
-       А,
+       A,
        Р
     };
 

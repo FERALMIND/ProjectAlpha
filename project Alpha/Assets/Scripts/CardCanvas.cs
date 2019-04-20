@@ -18,7 +18,7 @@ public class CardCanvas : MonoBehaviour
 
     public void NewHandCards()
     {
-        for (int i = 0; i < 6; i++)
+        for (int i = 0; i < handCards.Length; i++)
         {
             if (IsStart)
             {
@@ -29,10 +29,10 @@ public class CardCanvas : MonoBehaviour
             {
                 if (!handCards[i].GetComponentInChildren<Canvas>().enabled) //If card off (has used)
                 {
-                    handCards[i].GetComponent<Card>().cardStat = deck.GetCard(); //Get card from the deck
+                    //handCards[i].GetComponent<Card>().cardStat = deck.GetCard(); //Get card from the deck
                     handCards[i].GetComponentInChildren<RectTransform>().localPosition = Vector3.zero; //Set start position of the card
-                    handCards[i].GetComponent<CardVisual>().SetVisual(); //Set visual part of card
-                    handCards[i].GetComponentInChildren<Canvas>().enabled = true; //Set card to visible
+                    //handCards[i].GetComponent<CardVisual>().SetVisual(); //Set visual part of card
+                    //handCards[i].GetComponentInChildren<Canvas>().enabled = true; //Set card to visible
                 }
             }
         }
