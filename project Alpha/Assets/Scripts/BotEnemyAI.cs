@@ -49,9 +49,23 @@ public class BotEnemyAI : MonoBehaviour
     }*/
     //Choose card attack
     private int ChooseAttack() {
+        int random = Random.Range(0, 2);
+        int card_num = -1;
         for (int i = 0; i < 6; i++)
         {
-            if (cards[i].cardStat.damage>0 && GetComponent<Stats>().curMP > cards[i].cardStat.cost)
+            if (cards[i].cardStat.damage>0 && GetComponent<Stats>().curMP > cards[i].cardStat.cost && random ==0)
+            {
+                if (card_num == -1)
+                {
+                    card_num = i;
+                }
+                if (card_num != -1 && (cards[card_num].cardStat.cost<= cards[i].cardStat.cost || cards[card_num].cardStat.damage >= cards[i].cardStat.damage))
+                {
+                    card_num = i;
+                }
+                return i;
+            }
+            if (cards[i].cardStat.freezing > 0 && GetComponent<Stats>().curMP > cards[i].cardStat.cost && random == 1)
             {
                 return i;
             }
