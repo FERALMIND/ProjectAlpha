@@ -20,7 +20,7 @@ public class BehaviourEnemy : MonoBehaviour
 
         if (IsBot)
          {
-            int randomNumCards = Random.Range(0, 6);
+            int randomNumCards = Random.Range(1, 6);
             int i=0;
             while (i < randomNumCards && bot.ChooseCard()!=-1)
             {
