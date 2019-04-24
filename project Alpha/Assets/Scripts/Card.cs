@@ -47,7 +47,7 @@ public class Card : MonoBehaviour
     private void CheckEffects(Stats p, Stats e)
     {
         //Some effects
-        if (cardStat.name.Equals("invisibility"))
+        if (cardStat.name.Equals("frost armor"))
             p.invulnerability = true;
         if (cardStat.name.Equals("ice lance") && moveBtn.player.IsFreeze())
             e.CousDamage(3);
@@ -65,6 +65,13 @@ public class Card : MonoBehaviour
         {
             e.CousDamage(2);//then you may have to expand
         }
+        if (cardStat.name.Equals("comet rain"))
+            for (int i = 0; i < 5; i++)
+            {
+                e.CousDamage(2);
+                e.PlusFreeze(1);
+                flyingSpawner.SpawnFlyingObject();
+            }
 
     }
 }
