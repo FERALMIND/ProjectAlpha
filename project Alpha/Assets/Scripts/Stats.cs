@@ -11,11 +11,12 @@ public class Stats : MonoBehaviour
     public float protect;
     public float freezeStatus;
     public float mp;  // maximum mp
-    public float curMP; // current mp
+    public int curMP; // current mp
     public Image[] hpImg;
     public Image[] mpImg;
+    public Image mpImgField;
     public Text[] hpTxt;
-    public Text[] manaText;
+    public Text manaText;
     public bool invulnerability = false;
     public EndCanvas endCanvas;
 
@@ -60,7 +61,7 @@ public class Stats : MonoBehaviour
         endCanvas.ifEndGame(curHP, gameObject.tag);
     }
 
-    public void UseMP(float price)  // use mp to buy card
+    public void UseMP(int price)  // use mp to buy card
     {
         curMP -= price;
         ChangeManaVisual();
@@ -97,12 +98,19 @@ public class Stats : MonoBehaviour
 
     public void ChangeManaVisual()
     {
+        for(int i = 0; i < curMP; i++)
+        {
+            mpImg[i].enabled = true;
+        }
 
-        foreach (Image img in mpImg)
-            img.fillAmount = curMP / mp;
-        foreach (Text txt in manaText)
-            txt.text = curMP.ToString();
+        for(int i = curMP; i < mpImg.Length; i++)
+        {
+            mpImg[i].enabled = false;
 
+        }
+
+        manaText.text = curMP.ToString();
+        mpImgField.fillAmount = curMP / mp;
     }
 
     public void ChangeHealthVisual()

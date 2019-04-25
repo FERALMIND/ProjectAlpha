@@ -13,13 +13,18 @@ public class FlyingObjectSpawner : MonoBehaviour
 
     private IEnumerator SpawnSomeObjects()
     {
-        GameObject temp = Instantiate(flyingObject, transform.position, transform.rotation);
+        Vector3 spawnPos = transform.position;
+        GameObject temp = Instantiate(flyingObject, spawnPos, transform.rotation);
         temp.GetComponent<FlyingObjectBehavior>().SetFly(target);
         yield return new WaitForSeconds(0.1f);
-        temp = Instantiate(flyingObject, transform.position, transform.rotation);
+        spawnPos.x -= 1f;
+        spawnPos.y += 1f;
+        temp = Instantiate(flyingObject, spawnPos, transform.rotation);
         temp.GetComponent<FlyingObjectBehavior>().SetFly(target);
         yield return new WaitForSeconds(0.1f);
-        temp = Instantiate(flyingObject, transform.position, transform.rotation);
+        spawnPos.x += 2f;
+        spawnPos.y -= 1f;
+        temp = Instantiate(flyingObject, spawnPos, transform.rotation);
         temp.GetComponent<FlyingObjectBehavior>().SetFly(target);
         yield return new WaitForSeconds(0.1f);
     }

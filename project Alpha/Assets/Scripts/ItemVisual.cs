@@ -10,7 +10,7 @@ public class ItemVisual : MonoBehaviour
 
     public void SetVisual()
     {
-        itemStats = GetComponent<Item>().itemstats;
+        //itemStats = GetComponent<Item>().itemstats;
         nameItem.text = itemStats.name;
         descriptionItem.text = itemStats.description;
     }

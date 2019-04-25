@@ -35,6 +35,7 @@ public class MoveButton : MonoBehaviour
             player.GetComponent<Stats>().SetStartFreeze();
             enemyAI.MakeStep();
         }
+        GameManager.SetStartTime();
 
         deck.cooldownPass(); //cooldown--
     }

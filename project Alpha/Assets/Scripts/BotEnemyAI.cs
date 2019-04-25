@@ -5,7 +5,7 @@ using UnityEngine;
 public class BotEnemyAI : MonoBehaviour
 {
 
-    public Stats player; //Player Stats
+    public Stats characterStats; //Player Stats
     public Card[] cards = new Card[6]; // array cards in hand
     public DeckManager deck;
     public int numCard=-1; //Card number in hand
@@ -13,7 +13,7 @@ public class BotEnemyAI : MonoBehaviour
     private void Start()
     {
         //Filling cards
-        for(int i = 0; i< 6; i++)
+        for (int i = 0; i < 6; i++)
         {
             cards[i].cardStat = deck.GetCard();
         }
@@ -26,12 +26,12 @@ public class BotEnemyAI : MonoBehaviour
         {
             numCard = SearchCard("Mana potion");
         }
-        else */if (player.curHP < player.hp - 20)
+        else */if (characterStats.curHP < characterStats.hp - 20)
         {
             numCard = ChooseProtect();
         }
         else numCard = ChooseAttack();
-        //if (numCard == -1) numCard = Random.Range(0, 6);
+        if (numCard == -1) numCard = Random.Range(-1, 6);
         return numCard;
 
     }

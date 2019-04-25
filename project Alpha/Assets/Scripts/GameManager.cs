@@ -10,7 +10,7 @@ public class GameManager : MonoBehaviour
     public DeckManager deck;
     public Text gameTime;
 
-    private float currentTime;
+    private static float currentTime;
     private const float START_TIME = 120f;
 
     private void Start()
@@ -31,7 +31,7 @@ public class GameManager : MonoBehaviour
         gameTime.text = (minutes + ":" + seconds);
     }
 
-    public void SetStartTime()
+    public static void SetStartTime()
     {
         currentTime = START_TIME;
     }  

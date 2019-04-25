@@ -30,7 +30,10 @@ public class Card : MonoBehaviour
 
     private void ChooseAndPlayAnim(Stats p, Stats e)
     {
-        if (cardStat.IsAttack) //If card for attack => attack anim 
+        if(cardStat.name.Equals("flurry"))
+        {
+            p.GetComponent<AnimationsController>().MakeRangeAnim();
+        } else if (cardStat.IsAttack) //If card for attack => attack anim 
             p.GetComponent<AnimationsController>().MakeDamageAnim();
         else p.GetComponent<AnimationsController>().MakeHealAnim();
     }

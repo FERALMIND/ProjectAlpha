@@ -24,24 +24,15 @@ public class DeckManager : MonoBehaviour
     public GameObject cardTemplate;
     public CardStats[] cards; //Array of all types of cards
     public CardStats[] deckCards; //Deck of game cards 
-    public Dictionary<string, int> playerStartPack = new Dictionary<string, int>();// number of cards and name card
+    public Dictionary<string, int> playerStartPack;// number of cards and name card
     public List<CooldownCard> cooldCards = new List<CooldownCard>();//list of cards in the сooldown
     public List<GameObject> resetCard = new List<GameObject>();
     public int top = 36; //Top of the deck, pick up cards from here
 
-    public void FillingPlayerStartPack()//did not consider the attitude
-    {
-        playerStartPack.Add("flurry",9);
-        playerStartPack.Add("frost bolt", 9);
-        playerStartPack.Add("heal potion", 9);
-        playerStartPack.Add("invisibility", 4);
-        playerStartPack.Add("ice lance", 5);
-        
-    }
+
     void Awake()
     {
-        
-        FillingPlayerStartPack();
+        playerStartPack = CollectionManager.playerStartPack;
         deckCards = new CardStats[top];
 
         int t = 0;

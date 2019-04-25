@@ -1,35 +1,25 @@
-﻿using System.Collections;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
-
-public class PlayerDeck
-{
-
-    public List<Card> Deck = new List<Card>();
-
-    /*public PlayerDeck SaveDeck()
-    {
-
-        //?
-
-    }*/
-
-}
 
 public class CollectionManager : MonoBehaviour
 {
 
-    public void Quit()
+    public static Dictionary<string, int> playerStartPack = new Dictionary<string, int>();
+
+    private void Awake()
     {
+        playerStartPack.Add("flurry", 9);
+        playerStartPack.Add("frost bolt", 9);
+        playerStartPack.Add("heal potion", 9);
+        playerStartPack.Add("invisibility", 4);
+        playerStartPack.Add("ice lance", 5);
+    }
+
+    public static void AddCards(string name, int num)
+    {
+        playerStartPack[name] = num;
         
-        Application.Quit();
-
     }
 
-    public void OpenDeck()
-    {
 
-        //?
-
-    }
 }

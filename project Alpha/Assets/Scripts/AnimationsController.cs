@@ -15,22 +15,19 @@ public class AnimationsController : MonoBehaviour
 
     public void MakeDamageAnim()
     {
-        if (IsPlayer)
-        {
-            characterAnimator.Play("Demo2"); //Punch
-        } else
-            characterAnimator.Play("Armature|Kharatov_Ex1"); //Punch
+        characterAnimator.Play("Default Take"); //Punch
+    }
+
+    public void MakeRangeAnim()
+    {
+        characterAnimator.Play("WizardAttack");
     }
 
 
     public void MakeHealAnim()
     {
-        if (IsPlayer)
-        {
-            characterAnimator.Play("Demo1"); //Punch
-        }
-        else
-            characterAnimator.Play("Armature|Kharatov_Ex2"); //Heal
+        characterAnimator.Play("WizardCall"); //Punch
+
     }
 
 

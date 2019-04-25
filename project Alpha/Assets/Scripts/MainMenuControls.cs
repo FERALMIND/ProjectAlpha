@@ -5,9 +5,11 @@ using UnityEngine.SceneManagement;
 
 public class MainMenuControls : MonoBehaviour
 {
+    //public MenuCollectionManager menuCollectionMan;
+
     public void PlayPressed()
     {
-       
+        //menuCollectionMan.SendCards();
         SceneManager.LoadScene("GameScene");
     }
 

@@ -7,7 +7,11 @@ public class MovingCard : MonoBehaviour
     public Canvas visualCanvasCard;
     public Card card; //Current card
     public CardVisual cardVisual; //Current card
+    public GameObject cardTarget;
+    public GameObject cardPanel;
     private bool dragging = false; //Dragging object or not 
+    private bool target = false; //Dragging object or not 
+
 
     private void Update()
     {
@@ -16,26 +20,26 @@ public class MovingCard : MonoBehaviour
 
     public void MoveObject()
     {
-        if(dragging)
+        if (dragging)
+        {
             transform.position = Input.mousePosition;
+        }
+        if(dragging && transform.position.y > 500 && card.cardStat.cardClass.ToString() != "A")
+        {
+            cardPanel.SetActive(false);
+            cardTarget.SetActive(true);
+            target = true;
+        } 
     }
 
     //Dragging card on mouseBtnDown
     public void DraggCard()
     {
-        if (player.curMP >= card.cardStat.cost && (card.cardStat.cardClass.ToString() == "A"))
+        if (player.curMP >= card.cardStat.cost)
         {
             dragging = true;
         }
 
-    }
-
-    public void ChooseCard()
-    {
-        if (player.curMP >= card.cardStat.cost && (card.cardStat.cardClass.ToString() != "A"))
-        {
-            cardVisual.SetCardToSelected();
-        }
     }
 
     //Use card on mouseBtnUp
@@ -45,6 +49,8 @@ public class MovingCard : MonoBehaviour
         {
             dragging = false;
             visualCanvasCard.enabled = false; //Card will be invisible
+            cardPanel.SetActive(true);
+            cardTarget.SetActive(false);
             card.UseCard(player, enemy); //Using card by player into enemy
         }
     }

@@ -1,15 +1,25 @@
 fileFormatVersion: 2
-guid: 0587814cfdf547a4f971a04b6fd2f10c
+guid: 3fba5cde50b98704bbd6e1e9a1d1eb88
 ModelImporter:
   serializedVersion: 23
   fileIDToRecycleName:
     100000: //RootNode
+    100002: "\u0426\u0438\u043B\u0438\u043D\u0434\u0440_003"
+    100004: "\u0426\u0438\u043B\u0438\u043D\u0434\u0440_011"
     400000: //RootNode
-    2100000: tr1mat
-    2300000: //RootNode
-    3300000: //RootNode
-    4300000: "\u0426\u0438\u043B\u0438\u043D\u0434\u0440"
-    2186277476908879412: ImportLogs
+    400002: "\u0426\u0438\u043B\u0438\u043D\u0434\u0440_003"
+    400004: "\u0426\u0438\u043B\u0438\u043D\u0434\u0440_011"
+    2100000: Crystal_001
+    2100002: Crystal
+    2100004: Underlight
+    2300000: "\u0426\u0438\u043B\u0438\u043D\u0434\u0440_003"
+    2300002: "\u0426\u0438\u043B\u0438\u043D\u0434\u0440_011"
+    3300000: "\u0426\u0438\u043B\u0438\u043D\u0434\u0440_003"
+    3300002: "\u0426\u0438\u043B\u0438\u043D\u0434\u0440_011"
+    4300000: "\u0426\u0438\u043B\u0438\u043D\u0434\u0440_003"
+    4300002: "\u0426\u0438\u043B\u0438\u043D\u0434\u0440_011"
+    7400000: Default Take
+    9500000: //RootNode
   externalObjects: {}
   materials:
     importMaterials: 1
@@ -63,7 +73,7 @@ ModelImporter:
     secondaryUVPackMargin: 4
     useFileScale: 1
     previousCalculatedGlobalScale: 1
-    hasPreviousCalculatedGlobalScale: 0
+    hasPreviousCalculatedGlobalScale: 1
   tangentSpace:
     normalSmoothAngle: 60
     normalImportMode: 0
@@ -90,7 +100,7 @@ ModelImporter:
     hasExtraRoot: 0
     skeletonHasParents: 1
   lastHumanDescriptionAvatarSource: {instanceID: 0}
-  animationType: 0
+  animationType: 2
   humanoidOversampling: 1
   additionalBone: 0
   userData: 
