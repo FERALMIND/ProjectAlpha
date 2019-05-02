@@ -7,9 +7,51 @@ using UnityEngine;
 public class ElementalBehavior : MonoBehaviour
 {
 
-    public int hp;
+    public int elemHp;
+    public int elemDamage;
+    public int elemFreezing;
+    GameObject[] elemEnemy;
+    GameObject enemy;
+    GameObject closest;
+     
+    
+    
 
+    public void ElemAttack()
+    {
+       
+        float distanse = Mathf.Infinity;
+        Vector3 position = transform.position;
+        elemEnemy = new GameObject[0];
+        elemEnemy = GameObject.FindGameObjectsWithTag("elementalEnemy");
+        if (elemEnemy.Length != 0)
+        {
+            foreach (GameObject en in elemEnemy)
+            {
+                Vector3 diff = en.transform.position - position;
+                float curDistance = diff.sqrMagnitude;
+                if (curDistance < distanse)
+                {
+                    closest = en;
+                    distanse = curDistance;
+                }
+            }
+            closest.GetComponent<ElementalBehavior>().ElemCousDamage(elemDamage);
+        }
+        else
+        {
+            closest= GameObject.FindGameObjectWithTag("enemy");
+            closest.GetComponent<Stats>().CousDamage(elemDamage);
+            closest.GetComponent<Stats>().PlusFreeze(elemFreezing);
+        }
 
+        
+    }
+
+    public void ElemCousDamage(int damage)
+    {
+        elemHp -= damage;
+    }
     void Start()
     {
         
