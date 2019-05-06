@@ -6,10 +6,18 @@ public class ItemStats : ScriptableObject
 
     public Mesh Model; //Model of item
 
+    public enum ItemType
+    {
+        P,  //Passive item
+        A   //Active item
+    };
+
     [TextArea(2, 4)]
     public string description;
 
     [Header("Stats")]
+    public ItemType itemType;
+
     public int PlayerDamage;
     public int ElemDamage;
 
