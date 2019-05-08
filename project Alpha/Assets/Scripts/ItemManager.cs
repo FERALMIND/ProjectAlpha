@@ -6,51 +6,36 @@ using UnityEngine.UI;
 //For inventory management like adding and removing items from the inventory
 public class ItemManager : MonoBehaviour
 {
-    public GameObject itemTemplate;
-    //public ItemStats[] items;
-    public ItemStats[] playerItems;
-    public Dictionary<string, int> PlayerStartItems = new Dictionary<string, int>();
-    public DeckManager deck;
-    
-    public void AddItems()
+
+    public ItemStats[] items;
+    public Item[] playeritems;
+    public int slots = 6;
+
+    public void GetCard(GameObject obj)
     {
 
-        PlayerStartItems.Add("ring of water", 2);
-        PlayerStartItems.Add("amulet of mischief", 2);
+        Card c = obj.GetComponent<Card>();
+        int index = FindFreeSlot();
 
-    }
-
-    public void Awake()
-    {
-
-        AddItems();
-        playerItems = new ItemStats[2];
-
-        /*int count = 0;
-        foreach (var n in deck.playerStartPack.Keys)
-        {
-            for (int i = 0; i < deck.playerStartPack[n]; i++)
+        foreach (ItemStats it in items)
+            if (it.name == c.cardStat.name)
             {
-                foreach (items.itemstats t in items)
-                {
-                    if (t.name.Equals(n))
-                    {
-                        playerItems[count] = t;
-                    }
-                }
-                count++;
+                playeritems[index].itemStat = it;
+                playeritems[index].ControlButton.SetActive(true);
             }
-        }
+
+
     }
 
-    public void RemoveItem(GameObject t)
+    public int FindFreeSlot()
     {
 
-        if (t.GetComponent<Item>.itemstats.Destroyed)
-        {
-            Destroy(t);
-        }*/
+        for (int i = 0; i < 6; i++)
+            if (playeritems[i] == null)
+                return i;
 
+        return -1;
     }
+
 
 }
