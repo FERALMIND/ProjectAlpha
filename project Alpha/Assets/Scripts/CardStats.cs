@@ -33,4 +33,6 @@ public class CardStats : ScriptableObject
     public CardClass cardClass;
     public bool IsAttack;
 
+    public bool IsUntilCourse;
+
 }
