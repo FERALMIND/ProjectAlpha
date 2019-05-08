@@ -19,6 +19,7 @@ public class Stats : MonoBehaviour
     public Text manaText;
     public bool invulnerability = false;
     public EndCanvas endCanvas;
+    public int untilDemage;
 
     private void Start()
     {
@@ -51,6 +52,10 @@ public class Stats : MonoBehaviour
         }
         else
         {
+            if (untilDemage != 0)
+            {
+                dam = untilDemage;
+            }
             damage = dam - protect;
             curHP -= damage;
             protect = 0;

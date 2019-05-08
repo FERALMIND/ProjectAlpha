@@ -9,6 +9,7 @@ public class Card : MonoBehaviour
     public FlyingObjectSpawner flyingSpawner; //Spawner of shooting objects like spheres
     public DeckManager deckMan;
     public CardStats cardStat;
+    public UntilCourse untilC;
 
 
     public void UseCard(Stats p, Stats e)
@@ -20,6 +21,7 @@ public class Card : MonoBehaviour
 
             //Stats and effects
             PlusToFinalStats(p,e );
+            untilC.UntilCCheck(p,e);
             CheckEffects(p, e);
 
             //Processing card
@@ -75,7 +77,9 @@ public class Card : MonoBehaviour
                 e.PlusFreeze(1);
                 flyingSpawner.SpawnFlyingObject();
             }
-
+        if (cardStat.IsUntilCourse){
+            untilC.UntilCAdd(cardStat.name);
+        }
     }
 }
 

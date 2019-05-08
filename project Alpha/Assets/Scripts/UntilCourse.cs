@@ -5,46 +5,52 @@ using UnityEngine;
 public class UntilCourse : MonoBehaviour
 {
     bool untilInvulnerability = false;
-    int untilDemage = 0;
+    //public int untilDemage = 0;
     List<string> UntilEffects = new List<string>();// list of cards name
     public void UntilCAdd( string ef)
     {
         UntilEffects.Add(ef);
         
     }
-    public void UntilCEnd()
+    public void UntilCEnd(Stats person)
     {
         UntilEffects.Clear();
-        untilInvulnerability = false;
+        person.invulnerability = false;
+        person.untilDemage = 0;
+
     }
-    public void UntilCCheck( GameObject CheckCard, Stats person)
+    public void UntilCCheck( /*GameObject CheckCard,*/ Stats person, Stats enemy)
     {
         foreach (string temp in UntilEffects)
         {
             if (temp.Equals("frost potion")) //&& CheckCard.GetComponent<Card>().cardStat.cardType== "freezing")
             {
-                person.CousDamage(2);
-                person.PlusFreeze(5);
+                enemy.CousDamage(2);
+                enemy.PlusFreeze(5);
             }
 
             if (temp.Equals("shatter")) //&& CheckCard.GetComponent<Card>().cardStat.cardType== "freezing")
             {
-                person.CousDamage(2);
+                enemy.CousDamage(2);
             }
 
             if (temp.Equals("invisibility"))
             {
-                untilInvulnerability = true;
+                person.invulnerability = true;
             }
 
             if (temp.Equals("ice barrier"))
             {
-                untilDemage = 2;
+                person.untilDemage = 2;
             }
 
 
         }
     }
+    /*public bool UntilDem()//player invulnerable?
+    {
+        return (untilDemage!=0) ;
+    }*/
     public bool UntilInv()//player invulnerable?
     {
         return untilInvulnerability;
