@@ -5,7 +5,7 @@ using UnityEngine;
 public class Card : MonoBehaviour
 {
     public MoveButton moveBtn;
-    public GameManager gameManager;
+    public GameProcessManager gameManager;
     public FlyingObjectSpawner flyingSpawner; //Spawner of shooting objects like spheres
     public DeckManager deckMan;
     public CardStats cardStat;

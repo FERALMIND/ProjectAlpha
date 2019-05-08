@@ -76,7 +76,7 @@ public class BehaviourEnemy : MonoBehaviour
 
     private void SetPlayerSettings()
     {
-        GameManager.SetStartTime();
+        GameProcessManager.SetStartTime();
         if (!player.IsFreeze())
         {
             moveBtn.GetComponent<MoveButton>().SetActive();

@@ -11,18 +11,14 @@ public class ElementalBehavior : MonoBehaviour
     public int elemDamage;
     public int elemFreezing;
     GameObject[] elemEnemy;
-    GameObject enemy;
     GameObject closest;
      
-    
-    
-
+    //Attack to near enemy
     public void ElemAttack()
     {
-       
         float distanse = Mathf.Infinity;
         Vector3 position = transform.position;
-        elemEnemy = new GameObject[0];
+        //elemEnemy = new GameObject[0];
         elemEnemy = GameObject.FindGameObjectsWithTag("elementalEnemy");
         if (elemEnemy.Length != 0)
         {
@@ -44,21 +40,19 @@ public class ElementalBehavior : MonoBehaviour
             closest.GetComponent<Stats>().CousDamage(elemDamage);
             closest.GetComponent<Stats>().PlusFreeze(elemFreezing);
         }
-
-        
     }
 
     public void ElemCousDamage(int damage)
     {
         elemHp -= damage;
     }
-    void Start()
+
+    public void DelElemental(GameObject elem)
     {
-        
+        if (elem.GetComponent<ElementalBehavior>().elemHp <= 0)
+        {
+            Destroy(elem);
+        }
     }
 
-    void Update()
-    {
-        
-    }
 }

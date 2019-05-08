@@ -34,7 +34,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.14656866, y: 0.7251196}
   m_AnchorMax: {x: 0.8523841, y: 0.93315583}
-  m_AnchoredPosition: {x: 0.010474, y: 2.0653}
+  m_AnchoredPosition: {x: 0.010474205, y: 2.0653}
   m_SizeDelta: {x: 5.8756, y: 5.3989}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4295099144530856488
@@ -266,8 +266,8 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3284692228587944754}
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 530, y: 480.8, z: -531.9783}
+  m_LocalRotation: {x: 0, y: 0, z: 0.30070582, w: 0.95371693}
+  m_LocalPosition: {x: 530, y: -2269.2, z: -531.9783}
   m_LocalScale: {x: 1.7, y: 1.7, z: 1.7}
   m_Children:
   - {fileID: 5756874611789016098}
@@ -290,7 +290,7 @@ MonoBehaviour:
   gameManager: {fileID: 0}
   flyingSpawner: {fileID: 0}
   deckMan: {fileID: 0}
-  cardStat: {fileID: 11400000, guid: e03b1171835d98d449d90d5e101cc32b, type: 2}
+  cardStat: {fileID: 0}
 --- !u!114 &2174871847542278917
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -311,6 +311,9 @@ MonoBehaviour:
   coolDownStat: {fileID: 2616764197699083373}
   rotateDegree: 0
   upY: 0
+  numberOfCards: 6
+  cardNum: 4
+  MoveY: 0.05
 --- !u!114 &7852178344616223482
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -861,7 +864,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.14656866, y: 0.30164796}
   m_AnchorMax: {x: 0.8523841, y: 0.5087396}
-  m_AnchoredPosition: {x: 0.011569, y: -4.3107}
+  m_AnchoredPosition: {x: 0.011569023, y: -4.3106995}
   m_SizeDelta: {x: 5.8778, y: 2.8952}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6450982669891205773
@@ -1015,7 +1018,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.21724969, y: 0.32116988}
   m_AnchorMax: {x: 0.9096191, y: 0.40800002}
-  m_AnchoredPosition: {x: -0.024978, y: 0.38969}
+  m_AnchoredPosition: {x: -0.024978638, y: 0.3896904}
   m_SizeDelta: {x: 0.049995, y: -0.78}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5993083428700190152
@@ -1131,7 +1134,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.14656866, y: 0.51444787}
   m_AnchorMax: {x: 0.8523841, y: 0.7251196}
-  m_AnchoredPosition: {x: 0.010462, y: -1.95}
+  m_AnchoredPosition: {x: 0.010461807, y: -1.9499998}
   m_SizeDelta: {x: 5.88, y: 2.64}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3165446962709786337

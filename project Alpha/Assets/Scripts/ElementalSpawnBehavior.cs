@@ -18,14 +18,4 @@ public class ElementalSpawnBehavior : MonoBehaviour
         Instantiate(elemental, elementalPos.localPosition, elementalPos.rotation);
     }
 
-    public void DelElemental(GameObject elem)
-    {
-        if (elem.GetComponent<ElementalBehavior>().elemHp <= 0)
-        {
-            Destroy(elem);
-        }
-        
-    }
-
-
 }

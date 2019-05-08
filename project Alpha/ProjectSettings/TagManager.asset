@@ -47,3 +47,9 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: ChoosingCard
+    uniqueID: 2165986073
+    locked: 0
+  - name: DefaultCards
+    uniqueID: 287513797
+    locked: 0

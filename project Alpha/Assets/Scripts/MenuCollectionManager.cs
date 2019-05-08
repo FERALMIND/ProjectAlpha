@@ -15,7 +15,7 @@ public class MenuCollectionManager : MonoBehaviour
     {
         cardsVisual = GetComponent<CardVisual>();
         cardStats = GetComponent<Card>().cardStat;
-        cardsVisual.SetVisual();
+        cardsVisual.SetVisual(0, 0);
     }
 
     public void DecreaseCard()

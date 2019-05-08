@@ -5,7 +5,7 @@ using System.Collections.Generic;
 public class MoveButton : MonoBehaviour
 {
   
-    public GameManager gameManager;
+    public GameProcessManager gameManager;
     public BehaviourEnemy enemyAI;
     public Stats enemy; //Enemy on the field
     public Stats player; //Enemy on the field
@@ -35,7 +35,7 @@ public class MoveButton : MonoBehaviour
             player.GetComponent<Stats>().SetStartFreeze();
             enemyAI.MakeStep();
         }
-        GameManager.SetStartTime();
+        GameProcessManager.SetStartTime();
 
         deck.cooldownPass(); //cooldown--
     }
