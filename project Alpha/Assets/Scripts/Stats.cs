@@ -127,5 +127,18 @@ public class Stats : MonoBehaviour
             txt.text = curHP.ToString();
 
     }
+
+    public void PlusMana(int m)
+    {
+        if (curMP <= mp - 5)
+        {
+            curMP += m;
+        }
+        else
+        {
+            curMP = 10;
+        }
+        ChangeManaVisual();
+    }
 }
 

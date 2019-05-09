@@ -8,11 +8,15 @@ public class CollectionManager : MonoBehaviour
 
     private void Awake()
     {
-        playerStartPack.Add("flurry", 9);
-        playerStartPack.Add("frost bolt", 9);
-        playerStartPack.Add("heal potion", 9);
+        playerStartPack.Add("flurry", 4);
+        playerStartPack.Add("frost bolt", 4);
+        playerStartPack.Add("heal potion", 4);
         playerStartPack.Add("invisibility", 4);
-        playerStartPack.Add("ice lance", 5);
+        playerStartPack.Add("ice lance", 4);
+        playerStartPack.Add("frost armor", 4);
+        playerStartPack.Add("mana potion", 4);
+        playerStartPack.Add("comet rain", 4);
+        playerStartPack.Add("ice nova", 4);
     }
 
     public static void AddCards(string name, int num)
