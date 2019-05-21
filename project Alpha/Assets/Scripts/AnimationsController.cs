@@ -30,6 +30,14 @@ public class AnimationsController : MonoBehaviour
 
     }
 
+    public void BoxOpenAnim()
+    {
+        characterAnimator.Play("Armature|BoxOpen");
+    }
 
+    public void BoxCloseAnim()
+    {
+        characterAnimator.Play("Armature|BoxClose ");
+    }
 
 }
