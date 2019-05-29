@@ -11,7 +11,10 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Menu.unity
     guid: 150f744f3ad798b41aa8a5365acee196
+  - enabled: 0
+    path: 
+    guid: 00000000000000000000000000000000
   - enabled: 1
-    path: Assets/Scenes/GameScene.unity
-    guid: 87d272d5a38d1094aa17534fe0f3ebc0
+    path: Assets/Scenes/training.unity
+    guid: 38f74e9f01f079749a4183ab260f063d
   m_configObjects: {}

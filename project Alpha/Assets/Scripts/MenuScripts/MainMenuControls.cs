@@ -13,6 +13,12 @@ public class MainMenuControls : MonoBehaviour
         SceneManager.LoadScene("GameScene");
     }
 
+    public void TrainPressed()
+    {
+        //menuCollectionMan.SendCards();
+        SceneManager.LoadScene("training");
+    }
+
     public void goToMenu()
     {
 
