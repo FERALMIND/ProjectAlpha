@@ -18,6 +18,10 @@ public class Card : MonoBehaviour
             flyingSpawner = GameObject.Find("PlayerFlyingObjectsSpawner").GetComponent<FlyingObjectSpawner>();
             deckMan = GameObject.Find("CardsCanvas").GetComponent<DeckManager>();
             moveBtn = FindObjectOfType<MoveButton>();
+<<<<<<< HEAD
+=======
+            elemSpawn = FindObjectOfType<ElementalSpawnBehavior>();
+>>>>>>> parent of ea1c70a... upd2
         }
     }
 
