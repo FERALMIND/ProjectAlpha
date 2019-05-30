@@ -31,7 +31,7 @@ public class BotEnemyAI : MonoBehaviour
             numCard = ChooseProtect();
         }
         else numCard = ChooseAttack();
-        if (numCard == -1) numCard = Random.Range(-1, 6);
+        if (numCard == -1) numCard = Random.Range(0, 6);
         return numCard;
 
     }

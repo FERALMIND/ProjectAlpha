@@ -15,7 +15,7 @@ public class ElementalSpawnBehavior : MonoBehaviour
         elemental.GetComponent<ElementalBehavior>().elemHp = hp;
         elemental.GetComponent<ElementalBehavior>().elemDamage = damage;
         elemental.GetComponent<ElementalBehavior>().elemFreezing = freezing;
-        Instantiate(elemental, elementalPos.position, elementalPos.rotation);
+        Instantiate(elemental, elementalPos.localPosition, elementalPos.rotation);
     }
 
 }

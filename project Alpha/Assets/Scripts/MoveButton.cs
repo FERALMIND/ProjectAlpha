@@ -14,6 +14,7 @@ public class MoveButton : MonoBehaviour
     
     public void MoveButtunClick()
     {
+        AudioControl.PlaySound("ChangeTurnSound");
         if (!player.GetComponent<Stats>().IsFreeze())
         {
             //Set off all cards

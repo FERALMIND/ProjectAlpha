@@ -1,58 +1,29 @@
-﻿using UnityEngine;
+﻿using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class MainMenuControls : MonoBehaviour
 {
     //public MenuCollectionManager menuCollectionMan;
 
-    public Canvas mainMenuCanvas;
-    public Canvas settingsCanvas;
-    public Canvas playCanvas;
-
-    public void SetPlayCanvas()
-    {
-        SetCanvas(playCanvas);
-    }
-
-    public void SetMenuCanvas()
-    {
-        SetCanvas(mainMenuCanvas);
-    }
-
-    public void SetSettingsCanvas()
-    {
-        SetCanvas(settingsCanvas);
-    }
-
-    public void PlaySingle()
+    public void PlayPressed()
     {
         //menuCollectionMan.SendCards();
+        AudioControl.PlaySound("ButtonSound");
         SceneManager.LoadScene("GameScene");
     }
 
-    public void PlayMultyiplayer()
+    public void goToMenu()
     {
-        //menuCollectionMan.SendCards();
-        SceneManager.LoadScene("GameScene");
+        AudioControl.PlaySound("ButtonSound");
+        SceneManager.LoadScene("Menu");
     }
-
-    public void TrainPressed()
-    {
-        //menuCollectionMan.SendCards();
-        SceneManager.LoadScene("training");
-    }
-
-
     public void ExitPressed()
     {
+        AudioControl.PlaySound("ButtonSound");
         Application.Quit();
-    }
-
-    private void SetCanvas(Canvas activeCanvas)
-    {
-        mainMenuCanvas.enabled = false;
-        settingsCanvas.enabled = false;
-        playCanvas.enabled = false;
-        activeCanvas.enabled = true;
+        
+        
     }
 }

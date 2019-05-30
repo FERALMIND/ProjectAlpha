@@ -20,6 +20,7 @@ public class MenuCollectionManager : MonoBehaviour
 
     public void DecreaseCard()
     {
+        AudioControl.PlaySound("ButtonSound");
         if(num > 0) num--;
         curNumTxt.text = num.ToString();
         SendCards();
@@ -27,6 +28,7 @@ public class MenuCollectionManager : MonoBehaviour
 
     public void IncreaseCard()
     {
+        AudioControl.PlaySound("ButtonSound");
         num++;
         curNumTxt.text = num.ToString();
         SendCards();

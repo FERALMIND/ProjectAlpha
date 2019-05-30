@@ -140,5 +140,6 @@ public class Stats : MonoBehaviour
         }
         ChangeManaVisual();
     }
+ 
 }
 

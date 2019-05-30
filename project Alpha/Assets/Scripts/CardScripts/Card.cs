@@ -6,9 +6,7 @@ public class Card : MonoBehaviour
 {
     public MoveButton moveBtn;
     public GameProcessManager gameManager;
-    public FlyingObjectSpawner flyingIceSpawner; //Spawner of shooting objects like spheres
-    public FlyingObjectSpawner flyingCometSpawner; //Spawner of shooting objects like spheres
-    public ElementalSpawnBehavior elemSpawn; 
+    public FlyingObjectSpawner flyingSpawner; //Spawner of shooting objects like spheres
     public DeckManager deckMan;
     public CardStats cardStat;
     public UntilCourse untilC;
@@ -17,11 +15,9 @@ public class Card : MonoBehaviour
     {
         if (gameObject.tag != "enemyCards")
         {
-            flyingIceSpawner = GameObject.Find("PlayerFlyingIceSpawner").GetComponent<FlyingObjectSpawner>();
-            flyingCometSpawner = GameObject.Find("PlayerFlyingCometSpawner").GetComponent<FlyingObjectSpawner>();
+            flyingSpawner = GameObject.Find("PlayerFlyingObjectsSpawner").GetComponent<FlyingObjectSpawner>();
             deckMan = GameObject.Find("CardsCanvas").GetComponent<DeckManager>();
             moveBtn = FindObjectOfType<MoveButton>();
-            elemSpawn = FindObjectOfType<ElementalSpawnBehavior>();
         }
     }
 
@@ -46,7 +42,7 @@ public class Card : MonoBehaviour
 
     private void ChooseAndPlayAnim(Stats p, Stats e)
     {
-        if(cardStat.name.Equals("flurry"))
+        if(cardStat.name.Equals("Шквал"))
         {
             p.GetComponent<AnimationsController>().MakeRangeAnim();
         } else if (cardStat.IsAttack) //If card for attack => attack anim 
@@ -66,39 +62,34 @@ public class Card : MonoBehaviour
     private void CheckEffects(Stats p, Stats e)
     {
         //Some effects
-        if (cardStat.name.Equals("frost armor"))
+        if (cardStat.name.Equals("Ледяная броня"))
             p.invulnerability = true;
-        if (cardStat.name.Equals("ice lance") && moveBtn.player.IsFreeze())
+        if (cardStat.name.Equals("Ледяное копьё") && moveBtn.player.IsFreeze())
             e.CousDamage(3);
-        if (cardStat.name.Equals("flurry"))
+        if (cardStat.name.Equals("Шквал"))
             for (int i = 0; i < 3; i++)
             {
                 e.CousDamage(2);
-                flyingIceSpawner.SpawnFlyingObject();
+                flyingSpawner.SpawnFlyingObject();
             }
-        if (cardStat.name.Equals("mana potion"))
+        if (cardStat.name.Equals("Зелье маны"))
         {
-            p.curMP += 5;
+            p.PlusMana(5);
         }
-        if (cardStat.name.Equals("blizzard"))
+        if (cardStat.name.Equals("Буря"))
         {
             e.CousDamage(2);//then you may have to expand
         }
-        if (cardStat.name.Equals("summon water elemental"))
-        {
-            elemSpawn.SpawnElemental(10, 10, 0);
-        }
-        if (cardStat.name.Equals("comet rain"))
+        if (cardStat.name.Equals("Кометный дождь"))
             for (int i = 0; i < 5; i++)
             {
                 e.CousDamage(2);
                 e.PlusFreeze(1);
-                flyingCometSpawner.SpawnFlyingObject();
+                flyingSpawner.SpawnFlyingObject();
             }
         if (cardStat.IsUntilCourse){
             untilC.UntilCAdd(cardStat.name);
         }
-
     }
 }
 

@@ -18,12 +18,19 @@ public class EndCanvas : MonoBehaviour
         if (hp < 0)
         {
             
-            endCanvas.SetActive(true);
-
+             endCanvas.SetActive(true);
             if (name.Equals("enemy"))
+            {
                 endText.GetComponent<Text>().text = "Вы победили";
+                AudioControl.PlaySound("WinSound");
+            }
+                
             else
+            {
                 endText.GetComponent<Text>().text = "Вы проиграли";
+                AudioControl.PlaySound("LoseSound");
+            }
+                
         }
     }
     
