@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 36d2497e1420d264fb2e629249e96b5f, type: 3}
   m_Name: "\u0417\u0435\u043B\u044C\u0435 \u043C\u0430\u043D\u044B"
   m_EditorClassIdentifier: 
-  cardModel: {fileID: 0}
+  cardSprite: {fileID: 0}
   discription: "\u0412\u043E\u0441\u0441\u0442\u0430\u043D\u0430\u0432\u043B\u0438\u0432\u0430\u0435\u0442
     5 \u043C\u0430\u043D\u044B"
   damage: 0

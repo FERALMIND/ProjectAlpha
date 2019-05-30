@@ -27,7 +27,7 @@ public class CardStats : ScriptableObject
         Legendary
     };
 
-    public Mesh cardModel; //Model of card
+    public Sprite cardSprite;
 
     [TextArea(2,4)]
     public string discription;

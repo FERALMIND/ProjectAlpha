@@ -150,6 +150,10 @@ MonoBehaviour:
       m_Calls: []
     m_TypeName: Events+EventGameState, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
       PublicKeyToken=null
+    m_CallsDirty: 1
+  _currentSceneName: 
+  _instancedSystemPrefabs: []
+  _currentGameState: 0
 --- !u!4 &2051948076
 Transform:
   m_ObjectHideFlags: 0

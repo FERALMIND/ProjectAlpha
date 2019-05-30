@@ -34,6 +34,7 @@ public class Train : MonoBehaviour
     }
     public void TrainClick()
     {
+        AudioControl.PlaySound("ButtonSound");
         if (trainInd != trainSize)
         {
             trainText.GetComponent<Text>().text = trainArray[trainInd];

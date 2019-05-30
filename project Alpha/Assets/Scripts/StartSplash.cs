@@ -18,14 +18,14 @@ public class StartSplash : MonoBehaviour {
         FadeOut(logo);
         yield return new WaitForSeconds(1f);
 
-        /*
+        
         gameName.enabled = true;
         gameName.canvasRenderer.SetAlpha(0.0f);
         FadeIn(gameName);
         yield return new WaitForSeconds(1.5f);
         FadeOut(gameName);
         yield return new WaitForSeconds(1f);
-        */
+        
 
         SceneManager.LoadScene(1);
     }

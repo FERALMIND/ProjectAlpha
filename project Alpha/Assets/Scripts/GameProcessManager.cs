@@ -20,7 +20,7 @@ public class GameProcessManager : MonoBehaviour
 
     private void Update()
     {
-        GameReverseTimer();
+       // GameReverseTimer();
     }
 
     private void GameReverseTimer()

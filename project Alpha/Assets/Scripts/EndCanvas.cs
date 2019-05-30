@@ -1,35 +1,35 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
-using UnityEngine.UI;
+﻿using UnityEngine;
+using UnityEngine.SceneManagement;
 
 
 public class EndCanvas : MonoBehaviour
 {
-    public GameObject endCanvas;
-    public GameObject endText;
-    // Start is called before the first frame update
-    void Start()
-    {
-        
-    }
+    public Canvas endCanvas;
+    public GameObject winObject;
+    public GameObject loseObject;
+
     public void ifEndGame(float hp, string name)
     {
         if (hp < 0)
         {
-            
-            endCanvas.SetActive(true);
+
+            endCanvas.enabled = true;
 
             if (name.Equals("enemy"))
-                endText.GetComponent<Text>().text = "Вы победили";
+            {
+                winObject.SetActive(true);
+                AudioControl.PlaySound("WinSound");
+            }
             else
-                endText.GetComponent<Text>().text = "Вы проиграли";
+            {
+                loseObject.SetActive(true);
+                AudioControl.PlaySound("LoseSound");
+            }
         }
     }
-    
-    // Update is called once per frame
-    void Update()
+
+    public void GoToMenu()
     {
-        
+        SceneManager.LoadScene(1);
     }
 }

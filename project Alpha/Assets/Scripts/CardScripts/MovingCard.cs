@@ -51,6 +51,7 @@ public class MovingCard : MonoBehaviour
     {
         if (dragging)
         {
+            AudioControl.PlaySound("DealCardSound");
             dragging = false;
             visualCanvasCard.enabled = false; //Card will be invisible
             cardPanel.SetActive(true);

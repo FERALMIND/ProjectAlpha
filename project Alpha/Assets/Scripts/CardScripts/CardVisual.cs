@@ -21,13 +21,20 @@ public class CardVisual : MonoBehaviour
     public Sprite cardC_E; //Consumable
     public Sprite cardC_L; //Consumable
 
+    public Sprite cardRare_C; 
+    public Sprite cardRare_R; 
+    public Sprite cardRare_E; 
+    public Sprite cardRare_L; 
+
     public Image cardFrontSide;
+    public Image cardRare;
 
     public Sprite cardCIcon; //Consumable
     public Sprite cardIIcon; //Item
     public Sprite cardSIcon; //Spell
 
     public Image cardIcon;
+    public Image cardPortrait;
 
     //Objects of card
     public Text nameCard;
@@ -155,7 +162,13 @@ public class CardVisual : MonoBehaviour
         discriptionCard.text = cardStats.discription;
         manaCard.text = cardStats.cost.ToString();
 
-        if(cardStats.cooldown.ToString().Equals("-1"))
+        if (cardStats.cardSprite != null)
+        {
+            cardPortrait.overrideSprite = cardStats.cardSprite;
+            cardPortrait.enabled = true;
+        }
+
+        if (cardStats.cooldown.ToString().Equals("-1"))
         {
             coolDownStat.text = "X"; //No cooldown
         } else coolDownStat.text = cardStats.cooldown.ToString();
@@ -179,6 +192,22 @@ public class CardVisual : MonoBehaviour
         if (cardStats.freezing == 0)
         {
             freezingTip.tag = "NotShow";
+        }
+
+        switch (cardStats.cardRarity.ToString())
+        {
+            case "Standart":
+                cardRare.overrideSprite = cardRare_C;
+                break;
+            case "Rare":
+                cardRare.overrideSprite = cardRare_R;
+                break;
+            case "Epic":
+                cardRare.overrideSprite = cardRare_E;
+                break;
+            case "Legendary":
+                cardRare.overrideSprite = cardRare_L;
+                break;
         }
     }
 

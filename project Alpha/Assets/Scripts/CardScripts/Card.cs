@@ -6,7 +6,9 @@ public class Card : MonoBehaviour
 {
     public MoveButton moveBtn;
     public GameProcessManager gameManager;
-    public FlyingObjectSpawner flyingSpawner; //Spawner of shooting objects like spheres
+    public FlyingObjectSpawner flyingIceSpawner; //Spawner of shooting objects like spheres
+    public FlyingObjectSpawner flyingCometSpawner; //Spawner of shooting objects like spheres
+    public ElementalSpawnBehavior elemSpawn;
     public DeckManager deckMan;
     public CardStats cardStat;
     public UntilCourse untilC;
@@ -15,13 +17,16 @@ public class Card : MonoBehaviour
     {
         if (gameObject.tag != "enemyCards")
         {
-            flyingSpawner = GameObject.Find("PlayerFlyingObjectsSpawner").GetComponent<FlyingObjectSpawner>();
+            flyingIceSpawner = GameObject.Find("PlayerFlyingIceSpawner").GetComponent<FlyingObjectSpawner>();
+            flyingCometSpawner = GameObject.Find("PlayerFlyingCometSpawner").GetComponent<FlyingObjectSpawner>();
             deckMan = GameObject.Find("CardsCanvas").GetComponent<DeckManager>();
             moveBtn = FindObjectOfType<MoveButton>();
-<<<<<<< HEAD
-=======
             elemSpawn = FindObjectOfType<ElementalSpawnBehavior>();
->>>>>>> parent of ea1c70a... upd2
+        }
+        else
+        {
+            flyingIceSpawner = GameObject.Find("EnemyFlyingIceSpawner").GetComponent<FlyingObjectSpawner>();
+            flyingCometSpawner = GameObject.Find("EnemyFlyingCometSpawner").GetComponent<FlyingObjectSpawner>();
         }
     }
 
@@ -37,6 +42,7 @@ public class Card : MonoBehaviour
             PlusToFinalStats(p,e );
             //untilC.UntilCCheck(p,e);
             CheckEffects(p, e);
+            PlaySounds();
 
             //Processing card
             deckMan.SendCard(gameObject); 
@@ -74,12 +80,19 @@ public class Card : MonoBehaviour
             for (int i = 0; i < 3; i++)
             {
                 e.CousDamage(2);
-                flyingSpawner.SpawnFlyingObject();
+                flyingIceSpawner.SpawnFlyingObject();
             }
         if (cardStat.name.Equals("Зелье маны"))
         {
             p.PlusMana(5);
         }
+        if (cardStat.name.Equals("Призыв водного элементаля"))
+        {
+            elemSpawn.SpawnElemental(10, 10, 0);
+        }
+        
+
+
         if (cardStat.name.Equals("Буря"))
         {
             e.CousDamage(2);//then you may have to expand
@@ -89,10 +102,38 @@ public class Card : MonoBehaviour
             {
                 e.CousDamage(2);
                 e.PlusFreeze(1);
-                flyingSpawner.SpawnFlyingObject();
+                flyingCometSpawner.SpawnFlyingObject();
             }
         if (cardStat.IsUntilCourse){
             untilC.UntilCAdd(cardStat.name);
+        }
+    }
+
+    private void PlaySounds()
+    {
+        if (cardStat.name.Contains("Буря"))
+        {
+            AudioControl.PlaySound("FreezeSpellSound");
+        }
+
+        if (cardStat.name.Contains("Шквал"))
+        {
+            AudioControl.PlaySound("ThreeIceShotSound");
+        }
+
+        if (cardStat.name.Contains("Шквал"))
+        {
+            AudioControl.PlaySound("ThreeIceShotSound");
+        }
+
+        if (cardStat.name.Contains("Невидимость"))
+        {
+            AudioControl.PlaySound("InvisibilitySound");
+        }
+
+        if (cardStat.name.Contains("Призыв водного элементаля"))
+        {
+            AudioControl.PlaySound("ElementalSpawnSound");
         }
     }
 }

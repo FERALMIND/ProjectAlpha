@@ -50,6 +50,7 @@ public class MainMenuControls : MonoBehaviour
 
     private void SetCanvas(Canvas activeCanvas)
     {
+        AudioControl.PlaySound("ButtonSound");
         mainMenuCanvas.enabled = false;
         settingsCanvas.enabled = false;
         playCanvas.enabled = false;
