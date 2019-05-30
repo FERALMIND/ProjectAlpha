@@ -12,6 +12,7 @@ TagManager:
   - endCanvas
   - enemyCards
   - CollectionCards
+  - NotShow
   layers:
   - Default
   - TransparentFX

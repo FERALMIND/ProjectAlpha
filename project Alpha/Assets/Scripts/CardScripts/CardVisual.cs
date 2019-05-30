@@ -36,6 +36,10 @@ public class CardVisual : MonoBehaviour
     public Text typeCard;
     public Text coolDownStat;
 
+    public Text manaTip;
+    public Text cdTip;
+    public GameObject freezingTip;
+
     public float rotateDegree;
     public float upY;
 
@@ -44,6 +48,12 @@ public class CardVisual : MonoBehaviour
     public int cardNum;
 
     public float MoveY = 0.05f;
+
+    private const string NO_CD_TEXT = "После того, как вы разыграли эту карту, она сгорит. Это значит, что вы больше не сможете ее использовать в этом матче."; 
+    private const string SOME_CD_START_TEXT = "После того, как вы разыграли эту карту, её нельзя будет использовать на протяжении "; 
+    private const string SOME_CD_END_TEXT = " ходов."; 
+    private const string MANA_COST_START_TEXT = "Чтобы разыграть эту карту вам необходимо "; 
+    private const string MANA_COST_END_TEXT = " кристаллов маны."; 
 
     private void Awake()
     {
@@ -61,9 +71,18 @@ public class CardVisual : MonoBehaviour
             if (cardStats.cooldown.ToString().Equals("-1"))
             {
                 coolDownStat.text = "X"; //No cooldown
+                cdTip.text = NO_CD_TEXT;
             }
-            else coolDownStat.text = cardStats.cooldown.ToString();
+            else {
+                coolDownStat.text = cardStats.cooldown.ToString();
+                cdTip.text = SOME_CD_START_TEXT + cardStats.cooldown.ToString() + SOME_CD_END_TEXT;
+            }
+            manaTip.text = MANA_COST_START_TEXT + cardStats.cooldown.ToString() + MANA_COST_END_TEXT;
+
+
         }
+
+
     }
 
     private void SetCardFrontSide()
@@ -146,6 +165,21 @@ public class CardVisual : MonoBehaviour
         transform.localPosition = new Vector3(transform.localPosition.x, transform.localPosition.y + ChangeStartY(), transform.localPosition.z);
         SetCardFrontSide();
         if (numberOfCards != 0) RotateCards();
+
+        if (cardStats.cooldown.ToString().Equals("-1"))
+        {
+            cdTip.text = NO_CD_TEXT;
+        }
+        else
+        {
+            cdTip.text = SOME_CD_START_TEXT + cardStats.cooldown.ToString() + SOME_CD_END_TEXT;
+        }
+        manaTip.text = MANA_COST_START_TEXT + cardStats.cost.ToString() + MANA_COST_END_TEXT;
+
+        if (cardStats.freezing == 0)
+        {
+            freezingTip.tag = "NotShow";
+        }
     }
 
     //Rotate cards like in hands

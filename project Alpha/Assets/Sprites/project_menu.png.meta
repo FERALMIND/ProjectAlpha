@@ -1,8 +1,7 @@
 fileFormatVersion: 2
-guid: 6bc9d71928be7294a9f0eff8941b10b1
+guid: a862e8d0fb70aa0458f1f7a12c1bbf70
 TextureImporter:
-  fileIDToRecycleName:
-    21300000: card_front_s1d_0
+  fileIDToRecycleName: {}
   externalObjects: {}
   serializedVersion: 9
   mipmaps:
@@ -41,7 +40,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 2
+  spriteMode: 1
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
@@ -105,31 +104,11 @@ TextureImporter:
     androidETC2FallbackOverride: 0
   spriteSheet:
     serializedVersion: 2
-    sprites:
-    - serializedVersion: 2
-      name: card_front_s1d_0
-      rect:
-        serializedVersion: 2
-        x: 124
-        y: 208
-        width: 1729
-        height: 2253
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 10e6e3c1ffc162845882a2ca472dced9
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
+    sprites: []
     outline: []
     physicsShape: []
     bones: []
-    spriteID: 842af2a3beda6c64583c092c9563d948
+    spriteID: 
     vertices: []
     indices: 
     edges: []

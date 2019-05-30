@@ -1,60 +1,16 @@
 fileFormatVersion: 2
-guid: 8806b9ea34bc34646aa733bbfcaccd63
+guid: 733d6ed586976c34386cfd79fba75f49
 ModelImporter:
   serializedVersion: 23
   fileIDToRecycleName:
-    100000: Arm_L
-    100002: Arm_R
-    100004: Armature
-    100006: Aura
-    100008: Base
-    100010: Body
-    100012: //RootNode
-    100014: Hand_L
-    100016: Hand_R
-    100018: Head
-    100020: Shoulder_L
-    100022: Shoulder_R
-    100024: Srone_3
-    100026: Stone_1
-    100028: Stone_2
-    100030: Thumb1_L
-    100032: Thumb1_R
-    100034: Thumb2_L
-    100036: Thumb2_R
-    100038: Thumb3_L
-    100040: Thumb3_R
-    400000: Arm_L
-    400002: Arm_R
-    400004: Armature
-    400006: Aura
-    400008: Base
-    400010: Body
-    400012: //RootNode
-    400014: Hand_L
-    400016: Hand_R
-    400018: Head
-    400020: Shoulder_L
-    400022: Shoulder_R
-    400024: Srone_3
-    400026: Stone_1
-    400028: Stone_2
-    400030: Thumb1_L
-    400032: Thumb1_R
-    400034: Thumb2_L
-    400036: Thumb2_R
-    400038: Thumb3_L
-    400040: Thumb3_R
-    2100000: Material_002
-    2100002: Material_001
-    4300000: Aura
-    4300002: Body
+    100000: //RootNode
+    400000: //RootNode
+    2100000: unnamed
+    2300000: //RootNode
+    3300000: //RootNode
+    4300000: "\u0426\u0438\u043B\u0438\u043D\u0434\u0440"
     7400000: Default Take
-    7400002: Armature_Armature_ElementalAttack_Armature_ElementalAttack
-    7400004: Armature_Armature_ElementalIdle_Armature_ElementalIdle
     9500000: //RootNode
-    13700000: Aura
-    13700002: Body
   externalObjects: {}
   materials:
     importMaterials: 1

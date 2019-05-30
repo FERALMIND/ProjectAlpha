@@ -6,7 +6,9 @@ public class Card : MonoBehaviour
 {
     public MoveButton moveBtn;
     public GameProcessManager gameManager;
-    public FlyingObjectSpawner flyingSpawner; //Spawner of shooting objects like spheres
+    public FlyingObjectSpawner flyingIceSpawner; //Spawner of shooting objects like spheres
+    public FlyingObjectSpawner flyingCometSpawner; //Spawner of shooting objects like spheres
+    public ElementalSpawnBehavior elemSpawn; 
     public DeckManager deckMan;
     public CardStats cardStat;
     public UntilCourse untilC;
@@ -15,9 +17,11 @@ public class Card : MonoBehaviour
     {
         if (gameObject.tag != "enemyCards")
         {
-            flyingSpawner = GameObject.Find("PlayerFlyingObjectsSpawner").GetComponent<FlyingObjectSpawner>();
+            flyingIceSpawner = GameObject.Find("PlayerFlyingIceSpawner").GetComponent<FlyingObjectSpawner>();
+            flyingCometSpawner = GameObject.Find("PlayerFlyingCometSpawner").GetComponent<FlyingObjectSpawner>();
             deckMan = GameObject.Find("CardsCanvas").GetComponent<DeckManager>();
             moveBtn = FindObjectOfType<MoveButton>();
+            elemSpawn = FindObjectOfType<ElementalSpawnBehavior>();
         }
     }
 
@@ -70,7 +74,7 @@ public class Card : MonoBehaviour
             for (int i = 0; i < 3; i++)
             {
                 e.CousDamage(2);
-                flyingSpawner.SpawnFlyingObject();
+                flyingIceSpawner.SpawnFlyingObject();
             }
         if (cardStat.name.Equals("mana potion"))
         {
@@ -80,16 +84,21 @@ public class Card : MonoBehaviour
         {
             e.CousDamage(2);//then you may have to expand
         }
+        if (cardStat.name.Equals("summon water elemental"))
+        {
+            elemSpawn.SpawnElemental(10, 10, 0);
+        }
         if (cardStat.name.Equals("comet rain"))
             for (int i = 0; i < 5; i++)
             {
                 e.CousDamage(2);
                 e.PlusFreeze(1);
-                flyingSpawner.SpawnFlyingObject();
+                flyingCometSpawner.SpawnFlyingObject();
             }
         if (cardStat.IsUntilCourse){
             untilC.UntilCAdd(cardStat.name);
         }
+
     }
 }
 
