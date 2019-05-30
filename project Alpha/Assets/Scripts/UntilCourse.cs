@@ -23,23 +23,23 @@ public class UntilCourse : MonoBehaviour
     {
         foreach (string temp in UntilEffects)
         {
-            if (temp.Equals("frost potion")) //&& CheckCard.GetComponent<Card>().cardStat.cardType== "freezing")
+            if (temp.Equals("Зелье мороза")) //&& CheckCard.GetComponent<Card>().cardStat.cardType== "freezing")
             {
                 enemy.CousDamage(2);
                 enemy.PlusFreeze(5);
             }
 
-            if (temp.Equals("shatter")) //&& CheckCard.GetComponent<Card>().cardStat.cardType== "freezing")
+            if (temp.Equals("Раскол")) //&& CheckCard.GetComponent<Card>().cardStat.cardType== "freezing")
             {
                 enemy.CousDamage(2);
             }
 
-            if (temp.Equals("invisibility"))
+            if (temp.Equals("Невидимость"))
             {
                 person.invulnerability = true;
             }
 
-            if (temp.Equals("ice barrier"))
+            if (temp.Equals("Стена льда"))
             {
                 person.untilDemage = 2;
             }

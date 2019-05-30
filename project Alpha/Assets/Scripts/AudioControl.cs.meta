@@ -1,0 +1,30 @@
+fileFormatVersion: 2
+guid: b6f035cfd28eeb145a70553981fee97f
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - ButtonSound: {fileID: 8300000, guid: 679cc4ab280cf6c408db89f87813e391, type: 3}
+  - WinSound: {fileID: 8300000, guid: 9eb39244e47ef0248bc35ea877ea4f5e, type: 3}
+  - LoseSound: {fileID: 8300000, guid: 4e32141e5a46d8f46a222e507313f652, type: 3}
+  - ChangeTurnSound: {fileID: 8300000, guid: bbc9b41ea0888964a8b717cd96cded38, type: 3}
+  - DealCardSound: {fileID: 8300000, guid: 105f202fa4ae41c479d7f52322a9c26e, type: 3}
+  - DrinkPotionSound: {fileID: 8300000, guid: 922d70647db38494bb572fa19962472e, type: 3}
+  - EquipSound: {fileID: 8300000, guid: b64a002179dab21478a6e049edeb12e7, type: 3}
+  - FreezeSpellSound: {fileID: 8300000, guid: 054cfbdd91aa831469e324df1a9028e6, type: 3}
+  - FrozenSound: {fileID: 8300000, guid: cad81fd6e0e50fd41a21eb047c684301, type: 3}
+  - IceShotSound: {fileID: 8300000, guid: 3a0d65ebe9bb7464fa6328e93937a138, type: 3}
+  - ThreeIceShotSound: {fileID: 8300000, guid: ee34fd542060e0148ab21e9051327aee, type: 3}
+  - FiveIceShotSound: {fileID: 8300000, guid: f56f449b51ad6a84f82e03beda7a647f, type: 3}
+  - InvisibilitySound: {fileID: 8300000, guid: 1505ddab9e5b8114da0e0e8f7ce6ead6, type: 3}
+  - ElementalSpawnSound: {fileID: 8300000, guid: d04dc014e6d3d1b4daad2fabe7663298,
+      type: 3}
+  - ElementalAttackSound: {fileID: 8300000, guid: 26dc6afead3218d4099d4d67dad1894c,
+      type: 3}
+  - ElementalDeathSound: {fileID: 8300000, guid: 45ae3db4f37f8094389d3ed0669a8d0e,
+      type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

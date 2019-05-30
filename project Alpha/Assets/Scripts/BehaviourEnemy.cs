@@ -1,5 +1,6 @@
 ﻿using UnityEngine;
 using System.Collections;
+using UnityEngine.UI;
 
 public class BehaviourEnemy : MonoBehaviour
 {
@@ -15,7 +16,7 @@ public class BehaviourEnemy : MonoBehaviour
     //get the select card from bot or real enemy
     public IEnumerator GetCard()
    {
-        moveBtn.SetActive(false); //Move button off
+        moveBtn.GetComponent<MoveButton>().GetComponent<Button>().interactable = false; //Move button off
 
         if (IsBot)
          {
@@ -67,7 +68,7 @@ public class BehaviourEnemy : MonoBehaviour
 
     private IEnumerator PassStep()
     {
-        moveBtn.SetActive(false); //Move button off
+        moveBtn.GetComponent<MoveButton>().GetComponent<Button>().interactable = false; //Move button off
         yield return new WaitForSeconds(5f); //Pause
 
         //Set player settings after step
@@ -78,10 +79,17 @@ public class BehaviourEnemy : MonoBehaviour
     {
         GameProcessManager.SetStartTime();
         if (!player.IsFreeze())
-        {
+        {            
             moveBtn.GetComponent<MoveButton>().SetActive();
             cardCanvas.NewHandCards();
-            moveBtn.SetActive(true);
+            AudioControl.PlaySound("ChangeTurnSound");
+            float elapsed = 0.0f, duration = 0.5f;
+            while (moveBtn.transform.rotation.eulerAngles.y < 360 && elapsed < duration)
+            {
+                moveBtn.transform.Rotate(Vector3.up * (elapsed/duration * Time.deltaTime));
+                elapsed += Time.deltaTime;
+            }
+            moveBtn.GetComponent<MoveButton>().GetComponent<Button>().interactable = true;
             player.PluStepMana();
         }
         else
