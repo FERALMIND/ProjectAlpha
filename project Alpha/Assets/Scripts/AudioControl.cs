@@ -4,7 +4,7 @@ using UnityEngine.Audio;
 
 public class AudioControl : MonoBehaviour
 {
-    public AudioClip ButtonSound, WinSound, LoseSound, ChangeTurnSound, DealCardSound, DrinkPotionSound, EquipSound, FreezeSpellSound, FrozenSound, IceShotSound, ThreeIceShotSound, FiveIceShotSound, InvisibilitySound;
+    public AudioClip ButtonSound, WinSound, LoseSound, ChangeTurnSound, DealCardSound, DrinkPotionSound, EquipSound, FreezeSpellSound, FrozenSound, IceShotSound, ThreeIceShotSound, FiveIceShotSound, InvisibilitySound, ElementalSpawnSound, ElementalAttackSound, ElementalDeathSound;
     private static AudioSource audioSource;
     private static AudioControl audioControl;
     private float vol;
@@ -75,6 +75,15 @@ public class AudioControl : MonoBehaviour
                 break;
             case "InvisibilitySound":
                 audioSource.PlayOneShot(audioControl.InvisibilitySound);
+                break;
+            case "ElementalSpawnSound":
+                audioSource.PlayOneShot(audioControl.ElementalSpawnSound);
+                break;
+            case "ElementalAttackSound":
+                audioSource.PlayOneShot(audioControl.ElementalAttackSound);
+                break;
+            case "ElementalDeathSound":
+                audioSource.PlayOneShot(audioControl.ElementalDeathSound);
                 break;
         }
     }

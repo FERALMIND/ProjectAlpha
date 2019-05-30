@@ -17,6 +17,12 @@ MonoImporter:
   - ThreeIceShotSound: {fileID: 8300000, guid: ee34fd542060e0148ab21e9051327aee, type: 3}
   - FiveIceShotSound: {fileID: 8300000, guid: f56f449b51ad6a84f82e03beda7a647f, type: 3}
   - InvisibilitySound: {fileID: 8300000, guid: 1505ddab9e5b8114da0e0e8f7ce6ead6, type: 3}
+  - ElementalSpawnSound: {fileID: 8300000, guid: d04dc014e6d3d1b4daad2fabe7663298,
+      type: 3}
+  - ElementalAttackSound: {fileID: 8300000, guid: 26dc6afead3218d4099d4d67dad1894c,
+      type: 3}
+  - ElementalDeathSound: {fileID: 8300000, guid: 45ae3db4f37f8094389d3ed0669a8d0e,
+      type: 3}
   executionOrder: 0
   icon: {instanceID: 0}
   userData: 
