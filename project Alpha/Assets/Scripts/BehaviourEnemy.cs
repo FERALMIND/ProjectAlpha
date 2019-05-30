@@ -48,19 +48,6 @@ public class BehaviourEnemy : MonoBehaviour
 
     private IEnumerator Step()
     {
-        Debug.Log(card.name);
-        //Fake animations
-        /*
-        int random = Random.Range(0, 2);
-        if (random == 0) GetComponent<AnimationsController>().MakeDamageAnim();
-        if (random == 1) GetComponent<AnimationsController>().MakeHealAnim();
-        if (random == 2) GetComponent<AnimationsController>().MakeRangeAnim();
-        yield return new WaitForSeconds(5f);
-        random = Random.Range(0, 3);
-        if (random == 0) GetComponent<AnimationsController>().MakeDamageAnim();
-        if (random == 1) GetComponent<AnimationsController>().MakeHealAnim();
-        if (random == 2) GetComponent<AnimationsController>().MakeRangeAnim();
-        */
         yield return new WaitForSeconds(5f);
         card.UseCard(GetComponent<Stats>(), player); //Enemy use choosing card into player (enemyStats, playerStats)
     }

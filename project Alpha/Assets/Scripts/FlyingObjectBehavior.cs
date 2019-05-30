@@ -21,6 +21,7 @@ public class FlyingObjectBehavior : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
+        Debug.Log(enemy.tag + ":" + other.tag);
         if(enemy.tag == other.tag)
         {
             Destroy(gameObject);
