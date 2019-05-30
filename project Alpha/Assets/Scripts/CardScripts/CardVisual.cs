@@ -21,17 +21,11 @@ public class CardVisual : MonoBehaviour
     public Sprite cardC_E; //Consumable
     public Sprite cardC_L; //Consumable
 
-    public Sprite cardRare_C; //cardRare
-    public Sprite cardRare_R; //cardRare
-    public Sprite cardRare_E; //cardRare
-    public Sprite cardRare_L; //cardRare
-
     public Image cardFrontSide;
 
     public Sprite cardCIcon; //Consumable
     public Sprite cardIIcon; //Item
     public Sprite cardSIcon; //Spell
-    public Image cardRare; //Rare
 
     public Image cardIcon;
 
@@ -185,22 +179,6 @@ public class CardVisual : MonoBehaviour
         if (cardStats.freezing == 0)
         {
             freezingTip.tag = "NotShow";
-        }
-
-        switch (cardStats.cardRarity.ToString())
-        {
-            case "Common":
-                cardRare.overrideSprite = cardRare_C;
-                break;
-            case "Rare":
-                cardRare.overrideSprite = cardRare_R;
-                break;
-            case "Epic":
-                cardRare.overrideSprite = cardRare_E;
-                break;
-            case "Legendary":
-                cardRare.overrideSprite = cardRare_L;
-                break;
         }
     }
 

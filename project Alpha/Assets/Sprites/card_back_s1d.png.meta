@@ -1,11 +1,8 @@
 fileFormatVersion: 2
-guid: 0d1a1af0c42d8044dbb5df25adf13ba1
+guid: e6d04b1532a5b6542977f5e7e00231fd
 TextureImporter:
   fileIDToRecycleName:
-    21300000: rarea_0
-    21300002: rarea_1
-    21300004: rarea_2
-    21300006: rarea_3
+    21300000: card_back_s1d_0
   externalObjects: {}
   serializedVersion: 9
   mipmaps:
@@ -36,7 +33,7 @@ TextureImporter:
   textureSettings:
     serializedVersion: 2
     filterMode: -1
-    aniso: -1
+    aniso: 1
     mipBias: -100
     wrapU: 1
     wrapV: 1
@@ -110,13 +107,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: rarea_0
+      name: card_back_s1d_0
       rect:
         serializedVersion: 2
-        x: 270
-        y: 1039
-        width: 339
-        height: 339
+        x: 258
+        y: 218
+        width: 1498
+        height: 2113
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -124,67 +121,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9d4ba7864df4eda4ebf987d88e47059c
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: rarea_1
-      rect:
-        serializedVersion: 2
-        x: 730
-        y: 1039
-        width: 340
-        height: 339
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 206269b5926486041a3bc3ce21b47f8d
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: rarea_2
-      rect:
-        serializedVersion: 2
-        x: 1151
-        y: 1039
-        width: 340
-        height: 339
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5d06daf5da8858c41a056088f67c4c23
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: rarea_3
-      rect:
-        serializedVersion: 2
-        x: 1624
-        y: 1039
-        width: 339
-        height: 339
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5bcd5e2bb659cf841b995133284fa3bc
+      spriteID: b1f7138676d11b34b94308a00920fb0f
       vertices: []
       indices: 
       edges: []
@@ -192,7 +129,7 @@ TextureImporter:
     outline: []
     physicsShape: []
     bones: []
-    spriteID: 21279eeebc7b6e249830fb6433061674
+    spriteID: 194c67575e713ac4387f1e3345a3b874
     vertices: []
     indices: 
     edges: []

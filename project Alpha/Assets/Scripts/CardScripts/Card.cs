@@ -22,9 +22,6 @@ public class Card : MonoBehaviour
             deckMan = GameObject.Find("CardsCanvas").GetComponent<DeckManager>();
             moveBtn = FindObjectOfType<MoveButton>();
             elemSpawn = FindObjectOfType<ElementalSpawnBehavior>();
-        } else
-        {
-            deckMan = GameObject.Find("femUPlayerEnemy").GetComponent<DeckManager>();
         }
     }
 
